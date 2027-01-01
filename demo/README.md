@@ -1,6 +1,7 @@
+> **Written for Opensky.** Saydesk is based on [Opensky](https://github.com/saadkamal/opensky), and this document comes from there. Names, links, results and plans in it are Opensky’s.
+
 # Hands full?
 
-[![A pizza recipe open beside the Opensky voice bar](../docs/demo/poster.jpg)](https://saadkamal.github.io/opensky/demo/opensky.mp4)
 
 **[Watch the 30-second film](https://saadkamal.github.io/opensky/demo/opensky.mp4)** · [Gemini 4 Live at 1×](https://saadkamal.github.io/opensky/demo/replay.mp4) · [Local at 1×](https://saadkamal.github.io/opensky/demo/local.mp4)
 

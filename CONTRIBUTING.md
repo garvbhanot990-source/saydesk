@@ -1,18 +1,9 @@
-# Contributing to Opensky
+# Contributing to Saydesk
 
-If a click lands a few pixels off on your display or Opensky cuts you off mid-sentence, I’d like to hear about it. A [bug report](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) with a command I can try is a good place to start.
+Thank you for wanting to help. Saydesk is new, so the most useful thing is to try it on your computer and [open an issue](../../issues/new/choose) that says what worked and what didn’t.
 
-## What helps most right now
-
-Thank you for wanting to help. Until 31 December 2026 we’re focusing on fixing bugs, so that anyone can install Opensky and start using it. [My announcement](ANNOUNCEMENT.md) explains why.
-
-- **Found a bug?** [Open an issue](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) with your system, your version and what you did just before it happened. If you know the cause or the fix, explain that too.
-- **Want a new feature?** [Open an issue](https://github.com/saadkamal/opensky/issues/new?template=proposal.yml) and tell me what you’re trying to do and why it’s hard today. I’ll build new features myself for now, so that everything fits together.
-- **Want to send a bug fix as a PR?** Open or find the issue first and link it. I may write the fix myself based on your idea, and I’ll credit you when I do.
-
-## Find work and coordinate
-
-Check the [roadmap](ROADMAP.md), [issues](https://github.com/saadkamal/opensky/issues) and [open PRs](https://github.com/saadkamal/opensky/pulls) first. A reproduction, test or review on a second desktop is a contribution. If work is underway, offer a specific test on that thread. Small documentation and translation corrections can go straight to a PR.
+- **Found a bug?** Include your system, your version and what you did just before it happened. Use sample data.
+- **Want to change something?** Open an issue first if it’s a big change. Small fixes can go straight to a pull request.
 
 Use [private reporting](SECURITY.md) for vulnerabilities. If a coding assistant helps, have it read [AGENTS.md](AGENTS.md). Review every line yourself and be ready to explain the change. The same safety and testing requirements apply to all contributions.
 
@@ -64,7 +55,7 @@ New here? Start with the [product guide](PRODUCT.md). It explains every feature,
 | How anything looks, reads or behaves | [DESIGN.md](DESIGN.md), then the [pictures](design/SCREENS.md) and [components](design/COMPONENTS.md) |
 | Icons and banner | Edit the icon’s SVG or the [website](docs/index.html), then run `npm run assets` |
 
-## Change how Opensky looks
+## Change how Saydesk looks
 
 Read [DESIGN.md](DESIGN.md) first. It applies to every window, menu, message and label, including ones written by a coding agent.
 
@@ -87,7 +78,7 @@ If you’re changing a rule or a token, send that on its own and say what it fix
 
 ## Update the screenshots and artwork
 
-Run `npm run screenshots` in a graphical session to capture the README gallery. It uses sample data and captures only Opensky’s own windows. Run `npm run demo-previews` to rebuild both README play buttons from the clean video posters. Set the durations in [the preview script](scripts/demo-previews.js) when replacing a demo. Run `node scripts/shopping-gif.js` with FFmpeg and Arial installed to rebuild the README animation from the published shopping video. Run `npm run assets` in a graphical session after changing the icon or the website’s opening view. It redraws the app icons, the README banner and the [social card](docs/social.png). On your fork, upload the card under **Settings → General → Social preview**.
+Run `npm run screenshots` in a graphical session to capture the README gallery. It uses sample data and captures only Saydesk’s own windows.
 
 ## Update the engineering post
 
@@ -95,7 +86,7 @@ Edit the [article](docs/inside-opensky/README.md) and run `npm run post` to rebu
 
 ## Package a build
 
-The packages include a speech server built from pinned [whisper.cpp](https://github.com/ggml-org/whisper.cpp) source and a pinned multilingual model. Apple silicon Macs use Small Q5_1 (190 MB). Intel Macs, Windows and Linux use Base Q5_1 (60 MB). The installer checks the exact file list and model digest for the target. See [the voice benchmark](docs/voice-recognition.md#replay-the-english-commands). The macOS and Windows packages also include the server from pinned [llama.cpp](https://github.com/ggml-org/llama.cpp) source, about 20 MB, for people who keep their AI on the computer. That model isn’t in the package. Opensky downloads it when someone chooses it. `npm run pack` and `npm run dist` prepare all of this. You’ll need Git, CMake and a C++ toolchain (Xcode Command Line Tools, Visual Studio Build Tools with the C++ workload, or `g++` and `binutils` on Linux). The result is cached in `vendor/`. `npm run pack` uses its own app ID, so macOS keeps its permissions apart from the Opensky you installed. Only sign `npm run dist` builds with the release identity. To change the version, edit the commit in [scripts/whisper.js](scripts/whisper.js) or [scripts/llama.js](scripts/llama.js). [packaging/servers](packaging/servers) holds the code that stops a server when Opensky ends and the Whisper patch. The patch reuses the first audio window for language detection, and it takes Whisper’s probability that nobody spoke from the clip itself. The library as published [reads it from the request before](docs/voice-recognition.md#sounds-that-arent-speech). On a Whisper update, review the patch against the new source and run the language probability and silence checks in `npm run test:whisper`.
+The packages include a speech server built from pinned [whisper.cpp](https://github.com/ggml-org/whisper.cpp) source and a pinned multilingual model. Apple silicon Macs use Small Q5_1 (190 MB). Intel Macs, Windows and Linux use Base Q5_1 (60 MB). The installer checks the exact file list and model digest for the target. See [the voice benchmark](docs/voice-recognition.md#replay-the-english-commands). The macOS and Windows packages also include the server from pinned [llama.cpp](https://github.com/ggml-org/llama.cpp) source, about 20 MB, for people who keep their AI on the computer. That model isn’t in the package. Saydesk downloads it when someone chooses it. `npm run pack` and `npm run dist` prepare all of this. You’ll need Git, CMake and a C++ toolchain (Xcode Command Line Tools, Visual Studio Build Tools with the C++ workload, or `g++` and `binutils` on Linux). The result is cached in `vendor/`. `npm run pack` uses its own app ID, so macOS keeps its permissions apart from the Saydesk you installed. Only sign `npm run dist` builds with the release identity. To change the version, edit the commit in [scripts/whisper.js](scripts/whisper.js) or [scripts/llama.js](scripts/llama.js). [packaging/servers](packaging/servers) holds the code that stops a server when Saydesk ends and the Whisper patch. The patch reuses the first audio window for language detection, and it takes Whisper’s probability that nobody spoke from the clip itself. The library as published [reads it from the request before](docs/voice-recognition.md#sounds-that-arent-speech). On a Whisper update, review the patch against the new source and run the language probability and silence checks in `npm run test:whisper`.
 
 Build Windows packages on Windows. The program that reads other apps’ buttons there is built from [windows-helper.cs](app/controls/windows-helper.cs) with the C# compiler that’s part of Windows, so there’s nothing to install. `npm start` builds it again after a change. The script links the Visual C++ runtime into the server, because a clean PC doesn’t have it, and adds a second speech server on x64 for processors without AVX. Run `npm run test:whisper -- <path to resources/whisper>` on the unpacked app to transcribe a public recording, restart a stopped server and check that a force quit leaves nothing running. `npm run test:llama -- <path to resources/llama>` starts the other server. Add `--model <folder>` with the two files named in [on-device.js](app/on-device.js) to test an answer too.
 
@@ -107,7 +98,7 @@ Run `npm run dist -- --publish never` on the OS and architecture you’re target
 
 Each build compares the packaged app and assets with the files in the build directory, including the unpacked GNOME helper and Linux resources. It also checks for unexpected top-level files, common credential filenames and missing native binaries. Build from a clean checkout. A byte match can catch a packaging mistake, but the source and dependencies still need review.
 
-For release checks, use `npm run verify:mac -- path/to/Opensky.zip` on a Mac. For Windows x64 releases, configure the signing identity and run `npm run dist -- --publish never --config.win.forceCodeSigning=true`. Build Setup and the ZIP together. Keep the Microsoft signature on `d3dcompiler_47.dll`. Review the DLL list in `build.win.signExts` on Electron updates.
+For release checks, use `npm run verify:mac -- path/to/Saydesk.zip` on a Mac. For Windows x64 releases, configure the signing identity and run `npm run dist -- --publish never --config.win.forceCodeSigning=true`. Build Setup and the ZIP together. Keep the Microsoft signature on `d3dcompiler_47.dll`. Review the DLL list in `build.win.signExts` on Electron updates.
 
 Before publishing, run `./scripts/verify-windows.ps1 -Path <path>` in PowerShell on Setup, the extracted ZIP directory and the installed directory. Test startup from both packages as a standard user on a clean Windows 11 machine with [Smart App Control enabled](https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/test-your-app-with-smart-app-control). Check that setup opens and that Windows records no Code Integrity blocks. Generate checksums and update metadata from the final signed files.
 
@@ -123,7 +114,7 @@ The speech tests use the downloaded speech programs. A hidden Electron window ru
 
 For a pre-release check, run the workflow manually from the reviewed release commit with the release tag, numeric draft ID and one of **mac**, **windows** or **linux**. Only do this for files ready to share. The staging job makes those two files available to repository readers as an Actions artifact for one day. Only that job gets the access GitHub requires to read drafts. It runs no code from the packages or checkout. The launch tests run separately with read-only permissions. Forks should set their publisher in [the verifier](scripts/verify-windows.ps1).
 
-To publish updates, attach the final packages and the matching platform metadata (`latest-mac.yml`, `latest-linux.yml` or `latest.yml`) to the same stable `vX.Y.Z` release. Check filenames, sizes and SHA-512 digests against the final files after signing, notarization and stapling. Update the download links in the main and translated READMEs together.
+To publish updates, attach the final packages and the matching platform metadata (`latest-mac.yml`, `latest-linux.yml` or `latest.yml`) to the same stable `vX.Y.Z` release. Check filenames, sizes and SHA-512 digests against the final files after signing, notarization and stapling. Update the [install guide](docs/install.md) too.
 
 Keep signing credentials out of the repository. For a fork, change the app ID, branding, publisher and update destinations in [package.json](package.json) and [app/updates.js](app/updates.js) before distributing builds.
 

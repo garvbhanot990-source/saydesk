@@ -1,3 +1,5 @@
+> **Written for Opensky.** Saydesk is based on [Opensky](https://github.com/saadkamal/opensky), and this document comes from there. Names, links, results and plans in it are Opensky’s.
+
 # Thank you everyone! And let me share where I want to take Opensky
 
 Hi everyone, Saad here.

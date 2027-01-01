@@ -1,3 +1,5 @@
+> **Written for Opensky.** Saydesk is based on [Opensky](https://github.com/saadkamal/opensky), and this document comes from there. Names, links, results and plans in it are Opensky’s.
+
 # Desktop benchmarks
 
 Run these checks from a reviewed checkout after the [development setup](../CONTRIBUTING.md). They need no provider, API key, microphone, screen sharing or accessibility permission. Each run creates temporary workflows and deletes them when it finishes.

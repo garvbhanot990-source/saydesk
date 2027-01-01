@@ -1,18 +1,18 @@
 -- Copy the lines you want into ~/.config/hypr/bindings.lua.
 -- Change the chords if your keymap already uses them.
-o.bind("SUPER + ALT + O", "Open Opensky", "opensky")
-o.bind("SUPER + ALT + ESCAPE", "Stop Opensky", "opensky --stop")
+o.bind("SUPER + ALT + O", "Open Saydesk", "saydesk")
+o.bind("SUPER + ALT + ESCAPE", "Stop Saydesk", "saydesk --stop")
 
 hl.window_rule({
-    name = "opensky-bar",
-    match = { title = "^Opensky$" },
+    name = "saydesk-bar",
+    match = { title = "^Saydesk$" },
     float = true,
     pin = true,
     move = { "monitor_w * 0.5 - window_w * 0.5", 40 },
 })
 hl.window_rule({
-    name = "opensky-annotations",
-    match = { title = "^Opensky Overlay$" },
+    name = "saydesk-annotations",
+    match = { title = "^Saydesk Overlay$" },
     float = true,
     no_focus = true,
     no_initial_focus = true,
@@ -21,8 +21,8 @@ hl.window_rule({
 })
 -- They have a round edge of their own, and blur would cover the whole screen.
 hl.window_rule({
-    name = "opensky-plain",
-    match = { title = "^Opensky( Overlay)?$" },
+    name = "saydesk-plain",
+    match = { title = "^Saydesk( Overlay)?$" },
     border_size = 0,
     no_shadow = true,
     no_blur = true,

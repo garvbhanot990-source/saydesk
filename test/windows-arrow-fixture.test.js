@@ -10,7 +10,7 @@ test("the foreground arrow fixture runs only in trusted Windows CI", () => {
     RUNNER_ENVIRONMENT: "github-hosted",
     RUNNER_OS: "Windows",
     GITHUB_REPOSITORY: repo,
-    OPENSKY_ARROW_SOURCE: repo,
+    SAYDESK_ARROW_SOURCE: repo,
     GITHUB_EVENT_NAME: "pull_request",
     GITHUB_BASE_REF: "main",
   };
@@ -22,8 +22,8 @@ test("the foreground arrow fixture runs only in trusted Windows CI", () => {
     assert.throws(() => checkRunner({ ...host, env: { ...env, [key]: "" } }));
   for (const change of [
     { RUNNER_ENVIRONMENT: "self-hosted" },
-    { OPENSKY_ARROW_SOURCE: "fork/opensky" },
-    { GITHUB_REPOSITORY: "fork/opensky" },
+    { SAYDESK_ARROW_SOURCE: "fork/saydesk" },
+    { GITHUB_REPOSITORY: "fork/saydesk" },
     { GITHUB_EVENT_NAME: "workflow_dispatch" },
     { ...push, GITHUB_REF: "refs/heads/other" },
   ])

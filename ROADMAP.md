@@ -1,3 +1,5 @@
+> **Written for Opensky.** Saydesk is based on [Opensky](https://github.com/saadkamal/opensky), and this document comes from there. Names, links, results and plans in it are Opensky’s.
+
 # Opensky roadmap
 
 **First, make everyday commands dependable.** You should be able to install Opensky, open an app, scroll a page, type in the intended window and stop the moment you take over. A missed command is frustrating. A command that reaches the wrong window can do harm. We fix that risk first.

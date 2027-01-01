@@ -1,6 +1,6 @@
-# Opensky design
+# Saydesk design
 
-This is how Opensky looks, reads and behaves, and why. Follow it for anything a person can see or hear. It’s written for people and coding agents alike, and `npm run check` enforces the parts a test can check.
+This is how Saydesk looks, reads and behaves, and why. Follow it for anything a person can see or hear. It’s written for people and coding agents alike, and `npm run check` enforces the parts a test can check.
 
 | File | What it’s for |
 | --- | --- |
@@ -15,20 +15,22 @@ This is how Opensky looks, reads and behaves, and why. Follow it for anything a 
 
 ## The idea
 
-Opensky is for people who don’t want to learn another app. They say what they want, see it happen and stay in charge.
+Saydesk is for people who don’t want to learn another app. They say what they want, see it happen and stay in charge.
 
-The look comes from the name. Setup is a climb: it starts at night among dark peaks and ends above the clouds in daylight. After that Opensky gets out of the way and becomes one small bar in the color of the night sky. The peaks stay as the shape of your voice while it listens.
+The look comes from the name: say it, and your desktop does it. Setup is a voice waking up: it starts quiet in a dark room and ends with a wave that fills the window with warm light. After that Saydesk gets out of the way and becomes one small charcoal bar. The wave stays as the shape of your voice while it listens.
+
+Saydesk is based on [Opensky](https://github.com/saadkamal/opensky) by Saad Kamal and contributors. Its flows, rules and components started there.
 
 ## Rules
 
 Cite these by number in reviews.
 
-1. **One main button per screen.** It’s white, sits at the bottom right and says what happens next: “Turn on microphone”, not “OK”.
+1. **One main button per screen.** It’s amber, sits at the bottom right and says what happens next: “Turn on microphone”, not “OK”.
 2. **Never a dead end.** Every refusal, wrong click, lost connection and expired key has a screen that says what happened and offers the next step. Setup can always be finished.
-3. **Opensky picks, people can change it.** Show one recommendation, with “Suggested” on it. Keep the rest one level down. Nobody should have to know what a model is.
+3. **Saydesk picks, people can change it.** Show one recommendation, with “Suggested” on it. Keep the rest one level down. Nobody should have to know what a model is.
 4. **Ask only when a mistake would cost something.** Opening, finding, reading and filling in never ask. The question names the action, and the line under it shows exactly what will be sent, moved or paid. Silence means no.
 5. **Anything you can click, you can say,** except approving a payment or a deletion. Anything you can say, you can type. Any visible button can be reached with the keyboard.
-6. **Stop is always one step away** while Opensky is listening, working, recording or waiting. It’s a white circle in the same place every time.
+6. **Stop is always one step away** while Saydesk is listening, working, recording or waiting. It’s a white circle in the same place every time.
 7. **Say where things go.** When a voice, screen, key or message leaves the computer, name who receives it on the same screen.
 8. **Whole rows are buttons.** If a row has a switch or a “Turn on”, clicking anywhere on it works, including the circle.
 9. **Small until needed.** The bar is 240 by 42. It grows only to show something, and shrinks back.
@@ -42,7 +44,7 @@ Write as if you’re helping a friend who is good at their job and has no intere
 
 | Do | Don’t |
 | --- | --- |
-| “Let Opensky hear you” | “Grant microphone permission” |
+| “Let Saydesk hear you” | “Grant microphone permission” |
 | “Click and type” | “Accessibility” (unless pointing at that exact label in System Settings) |
 | “Google didn’t accept your key” | “Error 401: invalid credentials” |
 | “Not sent. Your message to Sam is still here.” | “Operation cancelled” |
@@ -54,7 +56,7 @@ Write as if you’re helping a friend who is good at their job and has no intere
 - Use the names people see: “this Mac”, “this PC”, “this computer” on Linux. “Menu bar” and “Dock” on a Mac, “tray” and “taskbar” on Windows.
 - Buttons are verbs. The quiet choice says what will happen too: “Type instead”, “Don’t send”, “Not now”.
 - Sentence case everywhere. Curly quotes. No exclamation marks, no emoji, no “please” and no “oops”.
-- Say “Opensky”, not “we” or “I”. Only a reply from the AI says “I”.
+- Say “Saydesk”, not “we” or “I”. Only a reply from the AI says “I”.
 - Examples come from ordinary life: a budget, a folder of screenshots, a message to Sam. Someone should understand the example in one second.
 - Every string goes through `tr()` and needs a translation in [app/i18n.js](app/i18n.js). Leave room for text 40% longer. Names and typed text use `dir="auto"`.
 
@@ -62,7 +64,7 @@ Write as if you’re helping a friend who is good at their job and has no intere
 
 ### Color
 
-Opensky’s own surfaces are always night blue with white text, in light mode and dark mode, so they’re easy to tell apart from the window underneath. The colors below are names in [tokens.json](design/tokens.json).
+Saydesk’s own surfaces are always warm charcoal with cream text, in light mode and dark mode, so they’re easy to tell apart from the window underneath. The colors below are names in [tokens.json](design/tokens.json).
 
 | Use | Token |
 | --- | --- |
@@ -70,14 +72,14 @@ Opensky’s own surfaces are always night blue with white text, in light mode an
 | Bar, sheets and menus | `surface-top` to `surface-bottom`, top to bottom |
 | Fields set into a surface | `well` |
 | Quiet buttons and their hover | `fill`, `fill-hover` |
-| The main button | `primary` with `on-light` text |
+| The main button | `sky` with `on-light` text |
 | Switches that are on, a selected menu item, marks on the screen | `accent` |
 | Listening, and the field you’re typing in | `ice` |
 | It worked | `ok` with a tick |
 | It needs you | `warn` with a dash |
 | Recording or destroying | `stop`, always with words |
 
-`sky` and `indigo` belong to the logo, the microphone button and glows. Never put small words on `sky`.
+`sky` is the brand amber. It belongs to the logo, the main button, the microphone button and glows. Words on it are always `on-light`.
 
 Red is rare on purpose. If something is merely off, it’s amber and there’s a way to turn it on.
 
@@ -99,11 +101,11 @@ Headings tighten slightly (−0.012 to −0.026 em). Numbers that change or line
 
 ### Space, corners and depth
 
-Space in steps of 4: `4, 8, 12, 16, 20, 24, 40`. Text in setup starts 72 px from the left. Text in a sheet starts 16 px in.
+Space in steps of 4: `4, 8, 12, 16, 20, 24, 40`. Text in setup starts 48 px from the left. Text in a sheet starts 16 px in.
 
 Corners get smaller as things nest: window 24, sheet 22, card 20, tile 14, control 10. Windows and Linux use tighter corners (8, 12, 8, 8, 6), set by the `.win` class. Don’t write platform corners by hand.
 
-Opensky’s surfaces have a 1 px light edge and one soft shadow below. Nothing inside a surface has its own shadow except the main button and key caps.
+Saydesk’s surfaces have a 1 px light edge and one soft shadow below. Nothing inside a surface has its own shadow except the main button and key caps.
 
 ### Motion
 
@@ -112,11 +114,11 @@ Opensky’s surfaces have a 1 px light edge and one soft shadow below. Nothing i
 | `quick` | 200 ms | Hover, press, a menu opening |
 | `move` | 400 ms | The bar changing width, a switch |
 | `arrive` | 700 ms | A setup screen arriving, 70 ms between parts |
-| `climb` | 1400 ms | The altimeter and the sky between steps |
+| `climb` | 1400 ms | The scene between steps |
 
-Everything uses `ease-out`: it starts fast and settles. Nothing bounces, spins for decoration or delays a click. Motion always explains something: where the bar went, how far you’ve climbed, what Opensky pressed.
+Everything uses `ease-out`: it starts fast and settles. Nothing bounces, spins for decoration or delays a click. Motion always explains something: where the bar went, how far you’ve come, what Saydesk pressed.
 
-With Reduce Motion on, things appear in place, the sky doesn’t move, and the voice shape shows level without travelling.
+With Reduce Motion on, things appear in place, the wave doesn’t move, and the voice shape shows level without travelling.
 
 ### Icons
 
@@ -127,7 +129,7 @@ Draw icons on a 24 px grid with a 1.8 px rounded line and no fill. Always pair a
 A screen isn’t finished until all of this is true.
 
 - Every control has a role, a name and a visible focus outline (2 px white, 3 px away).
-- Tab follows reading order. Return presses the main button, except in an approval, where focus starts on the way out. Escape closes the top layer, and during a task it stops Opensky.
+- Tab follows reading order. Return presses the main button, except in an approval, where focus starts on the way out. Escape closes the top layer, and during a task it stops Saydesk.
 - Changes of state are announced politely: “Listening”, “Working”, “Done”, the question, the reply. Progress isn’t announced more than once every few seconds.
 - Click targets are at least 30 px high in the bar and 38 px in setup.
 - Reduce Transparency and Increase Contrast swap the gradient for `surface-solid` and remove blur.
@@ -144,7 +146,7 @@ A screen isn’t finished until all of this is true.
 | Shortcut | ⌃ Space | Ctrl + Space | Ctrl + Space. On GNOME with Wayland, people add it in Settings |
 | Microphone | Asks once, then only in System Settings | No prompt, a switch in Settings | Not built in yet |
 | Seeing and clicking | Two permissions, dragged into a list | None | One “Share your screen” dialog |
-| Menus | Opensky’s own menu. The Dock menu is drawn by macOS | Opensky’s own menu | Drawn by the desktop |
+| Menus | Saydesk’s own menu. The Dock menu is drawn by macOS | Saydesk’s own menu | Drawn by the desktop |
 
 The system’s own prompts in the prototype only show what people will see. Never redraw them in the app.
 
@@ -183,7 +185,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 | Voice didn’t work until you installed Whisper yourself | Speech is included on Mac and Windows. Setup proves it works before asking for anything else |
 | Setup asked people to choose between AI connections they’d never heard of | One recommendation and three alternatives |
 | Nearly every click needed approval, so people would stop reading | Asks only when a mistake would cost something |
-| While waiting for approval, Opensky stopped listening | Say “Allow” with the number shown, or the other button |
+| While waiting for approval, Saydesk stopped listening | Say “Allow” with the number shown, or the other button |
 | “No” at a system prompt left people stuck | Every refusal has its own way back |
 | A 360 by 62 bar covered what people were working on | 240 by 42, wider when you type. Pointing at the microphone keeps it in place |
 | On Windows, only in the tray. On a Mac, always in two places | People choose |
@@ -204,14 +206,14 @@ Checked in December 2026 against the earlier app and the first version of this p
 | OpenAI, OpenRouter and Vercel keys start with GPT-6.1 Terra | Sees the screen well and answers quickly |
 | On-device AI starts with Qwen3-VL 2B | Small enough for most computers. Larger ones are in Settings |
 | Your own server is a main choice, not an advanced one | People who run one look for it first |
-| Opensky asks before moving, sending, buying, deleting, sharing or recording, and not for normal clicks and typing | People stop reading questions they see all day. “Every click and keystroke” is in Settings |
+| Saydesk asks before moving, sending, buying, deleting, sharing or recording, and not for normal clicks and typing | People stop reading questions they see all day. “Every click and keystroke” is in Settings |
 | Every question can be answered by voice, with a number that’s new each time: “Allow 47” | Some people have no keyboard or mouse. A video playing on the computer could say “Allow”, but it can’t know the number. Speech recognition also hears “Allow 47” far better than “Allow” |
 | The button says “Allow” | “Allow once” suggests there’s a hidden “always” |
-| Opensky waits 24 seconds, then cancels | Nobody should come back to find something was sent |
+| Saydesk waits 24 seconds, then cancels | Nobody should come back to find something was sent |
 | Practice happens on the real desktop | Dark mode and tidying screenshots are useful, and easy to undo |
-| Opensky never restarts by itself to update | It could be in the middle of something |
-| Updates are on for everyone, after one message that names GitHub | Most people never look for one, and a notification is easy to miss. Nobody should learn later that Opensky contacted someone |
-| A waiting update installs when Opensky quits | Nobody has to do anything, and nothing gets interrupted |
+| Saydesk never restarts by itself to update | It could be in the middle of something |
+| Updates are on for everyone, after one message that names GitHub | Most people never look for one, and a notification is easy to miss. Nobody should learn later that Saydesk contacted someone |
+| A waiting update installs when Saydesk quits | Nobody has to do anything, and nothing gets interrupted |
 
 ## What’s built
 
@@ -220,7 +222,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 | The new look, on every screen | Yes | Test on real Windows and Linux desktops |
 | Built-in speech on Mac and Windows | Yes | Test on a real Windows PC. Linux |
 | Setup with voice first and practice | Yes | – |
-| Dragging Opensky into System Settings | Built | Test with a signed app. **+** in the list works too |
+| Dragging Saydesk into System Settings | Built | Test with a signed app. **+** in the list works too |
 | Approval by voice | Yes | – |
 | Asking only when it matters | Yes | – |
 | ChatGPT connector installed for you | Yes | Test on a computer that never had it |

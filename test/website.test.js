@@ -2,11 +2,11 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
-const { version } = require("../package.json");
+const { local } = require("../app/commands");
 
 const docs = join(__dirname, "../docs");
 const page = readFileSync(join(docs, "index.html"), "utf8");
-const links = [...page.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)].map(
+const links = [...page.matchAll(/\s(?:href|src)="([^"]+)"/g)].map(
   (match) => match[1],
 );
 
@@ -20,21 +20,19 @@ test("every link inside the website leads somewhere", () => {
     if (file) assert.ok(existsSync(join(docs, file)), link);
     else assert.ok(ids.has(hash), link);
   }
-  // Other pages and the README link to these.
-  for (const id of ["demo", "stargazing", "recording", "latency", "questions"])
-    assert.ok(ids.has(id), id);
 });
 
-test("the website offers the current version for each system", () => {
-  const downloads = links.filter((link) => link.includes("/download/"));
-  const base = `https://github.com/saadkamal/opensky/releases/download/v${version}/Opensky-${version}-`;
-  assert.deepEqual(
-    downloads,
-    ["mac-arm64.dmg", "win-x64-Setup.exe", "linux-x64.AppImage"].map(
-      (name) => base + name,
-    ),
-  );
-  assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
+test("the sample commands on the website are built in", () => {
+  const samples = [...page.matchAll(/data-do="\w+">([^<]+)</g)];
+  assert.equal(samples.length, 4);
+  for (const [, command] of samples) assert.ok(local(command, "en"), command);
+});
+
+test("the website credits Opensky and never offers its downloads as Saydesk", () => {
+  assert.match(page, /© 2026 Saad\s+Kamal and Opensky contributors/);
+  for (const link of links) assert.doesNotMatch(link, /\/releases/);
+  const license = readFileSync(join(docs, "../LICENSE"), "utf8");
+  assert.match(license, /Copyright \(c\) 2026 Saad Kamal and Opensky/);
 });
 
 test("the website loads nothing from other servers", () => {
@@ -43,7 +41,7 @@ test("the website loads nothing from other servers", () => {
       /<(?:script|img|source|track|link rel="stylesheet")[^>]*\s(?:src|href)="([^"]+)"/g,
     ),
   ].map((match) => match[1]);
-  assert.ok(loaded.length > 5);
+  assert.ok(loaded.length > 3);
   for (const file of loaded) assert.doesNotMatch(file, /^(?:https?:)?\/\//);
   for (const file of ["site.css", "site.js"])
     assert.doesNotMatch(

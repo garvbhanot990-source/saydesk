@@ -1,3 +1,5 @@
+> **Written for Opensky.** Saydesk is based on [Opensky](https://github.com/saadkamal/opensky), and this document comes from there. Names, links, results and plans in it are Opensky’s.
+
 # How fast is Opensky?
 
 **A local voice shortcut.** I measured **266 ms** from the last voiced audio block to a page moving in an offscreen window with Whisper and ChatGPT connected. All ten warm scrolls ran locally. Whisper alone measured **267 ms**. [Choose a setup, inspect the architecture and rerun the scroll test](fast-voice.md).
@@ -12,7 +14,7 @@ I tested six requests on a real Linux desktop using GPT-6.3 Astra Fast through m
 
 ## Ten commands on a recipe page
 
-[Watch the full minute with timings](https://saadkamal.github.io/opensky/demo/replay.mp4) · [Compare all five setups and inspect the event logs](../demo/README.md)
+[Compare all five setups and inspect the event logs](../demo/README.md)
 
 I asked Opensky to scroll through a recipe, read ingredient amounts and find the timer. On the final runs, Gemini 4 Live and Gemini 3.8 Live direct from Google each took about **1.26 seconds** at the median. Both completed all ten requests. OpenRouter’s Gemini 3.8 Live took **1.49 seconds**. The models had help from the app. Opensky used the spoken direction for scrolling and checked the text of the timer buttons locally.
 

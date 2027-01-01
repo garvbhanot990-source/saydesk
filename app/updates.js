@@ -1,10 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { translate } = require("./i18n");
-const repository = "saadkamal/opensky";
-const github = "https://github.com/" + repository + "/releases";
-const catalog =
-  "https://api.github.com/repos/" + repository + "/releases?per_page=30";
+const project = require("./project");
 const day = 24 * 60 * 60 * 1000;
 const versionPattern = /^(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})$/;
 function newer(a, b) {
@@ -52,7 +49,7 @@ function findUpdate(releases, current, platform, arch) {
       ],
     }[platform];
     if (!target) continue;
-    const prefix = "Opensky-" + version + "-";
+    const prefix = "Saydesk-" + version + "-";
     const file = prefix + target[0];
     const manual =
       platform === "linux"
@@ -87,7 +84,7 @@ function verifyManifest(info, target) {
 }
 
 // Can this copy replace itself? Not from a disk image, an unpacked archive or
-// a folder Opensky can’t write to. Those get a link to the new version.
+// a folder Saydesk can’t write to. Those get a link to the new version.
 function installsItself({
   platform = process.platform,
   execPath = process.execPath,
@@ -105,7 +102,7 @@ function installsItself({
   if (platform === "darwin")
     return !/^\/Volumes\/|\/AppTranslocation\//.test(execPath);
   if (platform === "win32")
-    return exists(path.join(path.dirname(execPath), "Uninstall Opensky.exe"));
+    return exists(path.join(path.dirname(execPath), "Uninstall Saydesk.exe"));
   return !!env.APPIMAGE && writable(path.dirname(env.APPIMAGE));
 }
 
@@ -124,6 +121,7 @@ class Updates {
     offered = () => {},
     renamed = () => {},
     installs = installsItself,
+    repository = project.repository,
     engine = () => require("electron-updater").autoUpdater,
   }) {
     Object.assign(this, {
@@ -144,12 +142,16 @@ class Updates {
     });
     this.offer = null;
     this.current = app.getVersion();
+    this.available = /^[\w-]+\/[\w.-]+$/.test(repository);
+    this.github = "https://github.com/" + repository + "/releases";
+    this.catalog =
+      "https://api.github.com/repos/" + repository + "/releases?per_page=30";
   }
-  // Only a saved “on” starts the daily check. Until Opensky has said that it
+  // Only a saved “on” starts the daily check. Until Saydesk has said that it
   // asks GitHub, nothing is sent.
   schedule(choice) {
     this.close();
-    this.enabled = choice === true && this.app.isPackaged;
+    this.enabled = this.available && choice === true && this.app.isPackaged;
     if (this.updater) this.updater.autoInstallOnAppQuit = this.enabled;
     if (!this.enabled) return;
     this.launchTimer = setTimeout(() => this.check(false), 30000);
@@ -163,7 +165,7 @@ class Updates {
     clearInterval(this.timer);
   }
   shouldTell(choice) {
-    return typeof choice !== "boolean" && this.app.isPackaged;
+    return this.available && typeof choice !== "boolean" && this.app.isPackaged;
   }
   // What the bar can mention when it has nothing else to say.
   propose(update) {
@@ -175,14 +177,14 @@ class Updates {
   }
   page(update = this.offer) {
     return this.shell.openExternal(
-      github + (update ? "/tag/v" + update.version : ""),
+      this.github + (update ? "/tag/v" + update.version : ""),
     );
   }
   async latest() {
-    const response = await this.request(catalog, {
+    const response = await this.request(this.catalog, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "Opensky-update-check",
+        "User-Agent": "Saydesk-update-check",
       },
       redirect: "error",
       signal: AbortSignal.timeout(12000),
@@ -209,6 +211,7 @@ class Updates {
   // A daily check is quiet: it downloads the update and leaves an offer.
   // Someone who asks while that runs joins it instead of starting another.
   async check(manual = true) {
+    if (!this.available) return;
     if (this.checking) {
       if (!manual || !this.quiet) return;
       this.quiet = false;
@@ -237,7 +240,7 @@ class Updates {
       this.offer = null;
       if (!update) {
         await this.confirm(
-          this.tr("Opensky is up to date"),
+          this.tr("Saydesk is up to date"),
           this.tr(
             "You’re running {version}. No newer compatible download is available.",
             { version: this.current },
@@ -248,7 +251,7 @@ class Updates {
       if (!this.ready) {
         const canInstall = this.canInstall(update);
         const accept = await this.confirm(
-          this.tr("Opensky {version} is available", {
+          this.tr("Saydesk {version} is available", {
             version: update.version,
           }),
           this.tr(
@@ -268,12 +271,12 @@ class Updates {
         return await this.confirm(
           this.tr("Update downloaded"),
           this.tr(
-            "Stop what Opensky is doing, then check for updates again to restart.",
+            "Stop what Saydesk is doing, then check for updates again to restart.",
           ),
         );
       if (
         await this.confirm(
-          this.tr("Opensky {version} is ready", { version: update.version }),
+          this.tr("Saydesk {version} is ready", { version: update.version }),
           this.tr("It restarts in a few seconds and keeps your settings."),
           "Restart",
         )
@@ -314,7 +317,7 @@ class Updates {
   }
   report(percent) {
     this.percent = percent;
-    const text = this.tr("Getting Opensky {version}", {
+    const text = this.tr("Getting Saydesk {version}", {
       version: this.getting,
     });
     if (this.quiet) this.progress(text);
@@ -334,7 +337,7 @@ class Updates {
         this.report(Math.max(0, Math.min(100, Math.round(percent))));
       });
       // The new AppImage has the new version in its name. This comes while
-      // Opensky quits, and it may not open again by itself.
+      // Saydesk quits, and it may not open again by itself.
       engine.on("appimage-filename-updated", (file) => this.renamed(file));
       // Squirrel can still reject the signature after quitAndInstall is called.
       engine.on("error", () => {
@@ -347,7 +350,7 @@ class Updates {
     const engine = this.updater;
     engine.setFeedURL({
       provider: "generic",
-      url: github + "/download/v" + update.version + "/",
+      url: this.github + "/download/v" + update.version + "/",
       useMultipleRangeRequest: false,
     });
     const check = await engine.checkForUpdates();

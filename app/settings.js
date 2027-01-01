@@ -233,10 +233,10 @@ const pages = {
       ),
       prefs.platform !== "linux" &&
         row(
-          tr("Show Opensky in"),
+          tr("Show Saydesk in"),
           "",
           segments(
-            tr("Show Opensky in"),
+            tr("Show Saydesk in"),
             [
               ["bar", tr(places[0])],
               ["dock", tr(places[1])],
@@ -440,7 +440,7 @@ const pages = {
       section("language", tr("Language"), languageName(prefs.language)),
       prefs.voice &&
         toggles(
-          tr("Start listening when Opensky opens"),
+          tr("Start listening when Saydesk opens"),
           prefs.hears === "ai" &&
             !prefs.deaf &&
             (followsWindow()
@@ -458,7 +458,7 @@ const pages = {
       prefs.voice &&
         prefs.packagedVoice &&
         toggles(
-          tr("Start with “Hey Opensky”"),
+          tr("Start with “Hey Saydesk”"),
           prefs.wake
             ? tr("The microphone stays on. Only {computer} listens for it.", {
                 computer: here(),
@@ -540,7 +540,7 @@ const pages = {
           {
             value: "never",
             title: tr("Never"),
-            detail: tr("Opensky acts without checking with you."),
+            detail: tr("Saydesk acts without checking with you."),
           },
         ],
         prefs.reviewMode,
@@ -588,14 +588,14 @@ const pages = {
       return [
         tip(
           tr(
-            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Opensky.",
+            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Saydesk.",
           ),
         ),
       ];
     return [
       caps(prefs.shortcutKeys),
       prefs.shortcutKeys.length
-        ? tip(tr("Opens and hides Opensky from any app."))
+        ? tip(tr("Opens and hides Saydesk from any app."))
         : tip(tr("Not set"), "warn"),
       two(btn("sec", tr("Change"), () => recordShortcut())),
     ];
@@ -610,7 +610,7 @@ const pages = {
       section(
         "instructions",
         tr("Instructions"),
-        tr("How Opensky should work with you"),
+        tr("How Saydesk should work with you"),
       ),
       prefs.screens?.length > 0 &&
         h(".lab", null, tr("Screen to share until you quit")),
@@ -678,7 +678,7 @@ const pages = {
           prefs.shareControls,
           attempt((on) => set("shareControls", on)),
         ),
-      section("updates", tr("Updates"), ""),
+      section("updates", tr(prefs.updatesExist ? "Updates" : "Version"), ""),
       opens(tr("Set up again"), "", () =>
         sky.invoke("openSetup", "welcome").catch(fail),
       ),
@@ -739,21 +739,23 @@ const pages = {
   },
   updates() {
     return [
-      row("Opensky " + prefs.version, prefs.updateProgress, ""),
-      prefs.packaged &&
+      row("Saydesk " + prefs.version, prefs.updateProgress, ""),
+      prefs.updatesExist &&
+        prefs.packaged &&
         toggles(
           tr(prefs.updatesItself ? "Update automatically" : "Check every day"),
           "",
           prefs.automaticUpdates,
           attempt((on) => set("automaticUpdates", on)),
         ),
-      two(
-        btn(
-          "sec",
-          tr("Check now"),
-          quietly(() => sky.invoke("checkUpdates")),
+      prefs.updatesExist &&
+        two(
+          btn(
+            "sec",
+            tr("Check now"),
+            quietly(() => sky.invoke("checkUpdates")),
+          ),
         ),
-      ),
     ];
   },
 };

@@ -1,4 +1,4 @@
-// Corner shapes follow the system, as in Opensky's other windows.
+// Corner shapes follow the system, as in Saydesk's other windows.
 if (!/Mac/.test(navigator.platform))
   document.documentElement.classList.add("win");
 if (navigator.platform.startsWith("Win"))
@@ -40,7 +40,7 @@ function drawLine(el, x, y, w, h) {
   svg.innerHTML = '<line x2="100%" y2="100%"/>';
   el.append(svg);
 }
-// Opensky's own pointer, the peak of its logo. The tip is the exact place. It
+// Saydesk's own pointer. The tip is the exact place. It
 // glides there from where it last was, and dips as it presses.
 let peak;
 function movePointer(step, pixel) {
@@ -49,7 +49,7 @@ function movePointer(step, pixel) {
   if (!peak?.isConnected) {
     peak = document.createElement("div");
     peak.innerHTML =
-      '<svg viewBox="12 20 102 80"><path d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>';
+      '<svg viewBox="12 20 102 80"><path d="M35 95 65 29q4-5 7 1l31 65-34-17z"/></svg>';
     peak.className = "pointer";
     document.body.append(peak);
     // The first time, it comes up from a little below.

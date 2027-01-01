@@ -1,4 +1,4 @@
-/* Parts shared by every Opensky window. See design/COMPONENTS.md. */
+/* Parts shared by every Saydesk window. See design/COMPONENTS.md. */
 :root {
   color-scheme: dark;
   --ui:
@@ -88,11 +88,11 @@ button svg {
   transform: scale(0.97);
 }
 .btn.pri {
-  background: var(--color-primary);
+  background: var(--color-sky);
   color: var(--color-on-light);
 }
 .btn.pri:hover {
-  background: var(--color-key-face);
+  background: var(--color-ice);
 }
 .btn.sec {
   background: var(--color-fill);
@@ -150,6 +150,7 @@ button svg {
     var(--color-sky) 60%,
     var(--color-indigo)
   );
+  color: var(--color-on-light);
 }
 .rnd.stop {
   background: var(--color-primary);

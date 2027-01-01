@@ -3,38 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Opensky design prototype</title>
+    <title>Saydesk design prototype</title>
     <style>
       /* tokens:start */
       /* Generated from design/tokens.json by `npm run design`. Do not edit. */
       :root {
-        --color-text: #ffffff;
-        --color-text-2: #d3e3fad9;
-        --color-text-3: #c9dcf8b8;
-        --color-on-light: #0a2350;
-        --color-surface-top: #22365ff7;
-        --color-surface-bottom: #101c3afa;
-        --color-surface-solid: #1a2a4d;
-        --color-well: #04102c99;
-        --color-line: #ffffff1f;
-        --color-fill: #ffffff1c;
-        --color-fill-hover: #ffffff30;
-        --color-primary: #ffffff;
-        --color-accent: #1763e6;
-        --color-sky: #268bff;
-        --color-ice: #66d7ff;
-        --color-indigo: #3844df;
-        --color-ok: #4fe0b0;
-        --color-warn: #ffc861;
+        --color-text: #fff8ee;
+        --color-text-2: #f0dfc8d9;
+        --color-text-3: #ecdabfc4;
+        --color-on-light: #2a1a08;
+        --color-surface-top: #3a2e26f7;
+        --color-surface-bottom: #1a1411fa;
+        --color-surface-solid: #2b221c;
+        --color-well: #0d090799;
+        --color-line: #ffe9cc1f;
+        --color-fill: #ffe9cc1c;
+        --color-fill-hover: #ffe9cc30;
+        --color-primary: #fff6e8;
+        --color-accent: #b4500b;
+        --color-sky: #ffab2e;
+        --color-ice: #ffc46b;
+        --color-indigo: #f0743a;
+        --color-ok: #7fdca4;
+        --color-warn: #ffe45c;
         --color-stop: #ff8d85;
-        --color-shadow: #020715a6;
-        --color-glow: #7cc4ff80;
-        --color-outline: #ffffff80;
-        --color-off: #59637a;
-        --color-key-face: #d7e7fa;
-        --color-key-side: #7f9fc6;
-        --color-daylight: #eef6ff;
-        --color-on-light-2: #2b4a76;
+        --color-shadow: #0a0502a6;
+        --color-glow: #ffab2e66;
+        --color-outline: #fff8ee80;
+        --color-off: #6b5f55;
+        --color-key-face: #f3dfc2;
+        --color-key-side: #b08a5c;
+        --color-daylight: #fff1dc;
+        --color-on-light-2: #6b4a24;
         --size-display: 36px;
         --size-title: 26px;
         --size-heading: 17px;
@@ -73,18 +73,18 @@
         --radius-pill: 8px;
       }
       /* tokens:end */
-      /* Layout idea: one window, one continuous climb. The scene fills the window;
-   the left rail is an altimeter that shows progress. Copy sits low and left. */
+      /* Layout idea: one window, one voice that wakes up. The scene fills the window;
+   the line across the top shows progress. Copy sits low and left. */
       :root {
         color-scheme: light dark;
-        --ink: #071126;
+        --ink: #261807;
         --ui:
           -apple-system, BlinkMacSystemFont, "SF Pro Display",
           "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-        --fg: var(--foreground, light-dark(#1a2436, #e6edfa));
-        --mut: var(--muted-foreground, light-dark(#5d6b82, #93a2bb));
-        --ln: var(--border, light-dark(#1a243622, var(--color-fill)));
-        --pn: var(--card, light-dark(#ffffff, #161d2b));
+        --fg: var(--foreground, light-dark(#36291a, #faf1e6));
+        --mut: var(--muted-foreground, light-dark(#82715d, #bba893));
+        --ln: var(--border, light-dark(#36291a22, var(--color-fill)));
+        --pn: var(--card, light-dark(#ffffff, #2b2116));
       }
       :root {
         --surface: linear-gradient(
@@ -102,7 +102,7 @@
         margin: 0;
       }
       html.solo {
-        background: light-dark(#e9eef6, #0c111b);
+        background: light-dark(#f6f0e9, #1b140c);
       }
       html.solo body {
         padding: 16px;
@@ -140,9 +140,9 @@
         user-select: none;
         -webkit-user-select: none;
         background:
-          radial-gradient(900px 500px at 15% 0%, #4b6c96 0, transparent 70%),
-          radial-gradient(800px 600px at 100% 100%, #1d3557 0, transparent 70%),
-          #2d4666;
+          radial-gradient(900px 500px at 15% 0%, #96734b 0, transparent 70%),
+          radial-gradient(800px 600px at 100% 100%, #573c1d 0, transparent 70%),
+          #664b2d;
       }
       #stage :focus-visible {
         outline: 2px solid #fff;
@@ -152,7 +152,7 @@
         position: absolute;
         inset: 0 0 auto;
         height: 26px;
-        background: #0b152a59;
+        background: #2a1c0b59;
         backdrop-filter: blur(20px);
         display: flex;
         align-items: center;
@@ -207,8 +207,8 @@
         background: var(--ink);
         box-shadow:
           0 0 0 1px var(--color-line),
-          0 40px 80px -20px #030814b0,
-          0 12px 28px #03081466;
+          0 40px 80px -20px #140c03b0,
+          0 12px 28px #140c0366;
         transition:
           transform 0.7s var(--ease-out),
           opacity 0.5s,
@@ -235,7 +235,7 @@
       #scrim {
         position: absolute;
         inset: 0;
-        background: linear-gradient(#040a1c00 45%, #040a1cb8 88%);
+        background: linear-gradient(#1c110400 45%, #1c1104b8 88%);
         transition: opacity 0.8s;
       }
       .bright #scrim {
@@ -284,45 +284,30 @@
           );
       }
 
-      /* altimeter */
+      /* progress */
       #rail {
         position: absolute;
-        left: 20px;
-        top: 112px;
-        height: 368px;
-        width: 130px;
+        left: 48px;
+        right: 48px;
+        top: 25px;
+        height: 4px;
+        display: flex;
+        gap: 6px;
         z-index: 4;
         pointer-events: none;
       }
-      #rail .tick {
-        position: absolute;
-        left: 0;
-        width: 7px;
-        height: 1.5px;
-        border-radius: var(--radius-small);
-        background: #fff;
-        opacity: 0.3;
+      #rail i {
+        flex: 1;
+        border-radius: var(--radius-pill);
+        background: var(--color-primary);
+        opacity: 0.22;
       }
-      #rail .tick.maj {
-        width: 13px;
-        opacity: 0.6;
-      }
-      #rail .tick.done {
+      #rail .done {
+        background: var(--color-sky);
         opacity: 1;
       }
-      #needle {
-        position: absolute;
-        left: 0;
-        width: 22px;
-        height: 3px;
-        border-radius: var(--radius-small);
-        background: #fff;
-        box-shadow: 0 0 14px #bfe6ff;
-        transition: top 1.4s var(--ease-out);
-      }
-      .bright #rail .tick,
-      .bright #needle {
-        background: #fff;
+      .bright #rail .done {
+        background: var(--color-accent);
       }
 
       #view {
@@ -365,8 +350,8 @@
       }
       .copy {
         position: absolute;
-        left: 72px;
-        right: 40px;
+        left: 48px;
+        right: 48px;
         bottom: 92px;
       }
       .copy.top {
@@ -374,15 +359,15 @@
         top: 56px;
       }
       .bright .copy h1 {
-        color: #0a2350;
+        color: #502f0a;
       }
       .bright .copy .sub {
-        color: #234673;
+        color: #734e23;
       }
       .foot {
         position: absolute;
-        left: 20px;
-        right: 28px;
+        left: 48px;
+        right: 48px;
         bottom: 24px;
         display: flex;
         align-items: center;
@@ -408,8 +393,8 @@
         width: 18px;
       }
       .bright .back {
-        background: #0a235018;
-        color: #0a2350;
+        background: #502f0a18;
+        color: #502f0a;
       }
       .btn {
         height: 42px;
@@ -429,14 +414,14 @@
         transform: scale(0.97);
       }
       .btn.pri {
-        background: #fff;
+        background: var(--color-sky);
         color: var(--color-on-light);
         box-shadow:
-          0 8px 24px -8px #7cc4ff99,
-          inset 0 -1px 0 #0a235022;
+          0 8px 24px -8px #f5c18699,
+          inset 0 -1px 0 #502f0a22;
       }
       .btn.pri:hover {
-        background: #e6f4ff;
+        background: var(--color-ice);
       }
       .btn.pri:disabled {
         background: var(--color-fill);
@@ -445,9 +430,9 @@
         cursor: default;
       }
       .bright .btn.pri {
-        background: #0f5fe0;
+        background: #dd7e12;
         color: #fff;
-        box-shadow: 0 10px 24px -8px #0f5fe0aa;
+        box-shadow: 0 10px 24px -8px #dd7e12aa;
       }
       .btn.sec {
         background: var(--color-fill);
@@ -487,28 +472,28 @@
       }
 
       .glass {
-        background: linear-gradient(#1b2f5cb3, #0d1a3ac7);
+        background: linear-gradient(#5c3e1bb3, #3a250dc7);
         backdrop-filter: blur(28px) saturate(1.5);
         box-shadow:
           0 0 0 1px var(--color-fill),
           inset 0 1px 0 #ffffff2e,
-          0 24px 50px -16px #02071599;
+          0 24px 50px -16px #150c0299;
       }
       .demo,
       .demo.paper {
         position: absolute;
-        left: 72px;
-        right: 40px;
+        left: 48px;
+        right: 48px;
         top: 50px;
         height: 332px;
       }
       .paper {
-        background: #fafcff;
-        color: #14233d;
+        background: #fffdfa;
+        color: #3d2a14;
         border-radius: 16px;
         box-shadow:
-          0 0 0 1px #0a235014,
-          0 30px 60px -20px #020715b0;
+          0 0 0 1px #502f0a14,
+          0 30px 60px -20px #150c02b0;
         overflow: hidden;
       }
 
@@ -565,6 +550,7 @@
         width: 19px;
       }
       .rnd.mic {
+        color: var(--color-on-light);
         background: linear-gradient(
           160deg,
           var(--color-ice),
@@ -731,7 +717,7 @@
         height: 8px;
         border-radius: 50%;
         background: var(--f);
-        box-shadow: 0 0 0 2px #14305f;
+        box-shadow: 0 0 0 2px #5f3c14;
       }
       #tb {
         padding: 0;
@@ -755,11 +741,11 @@
         gap: 9px;
         padding: 7px 9px;
         border-radius: 19px;
-        background: #dcebff40;
+        background: #fceedf40;
         backdrop-filter: blur(24px);
         box-shadow:
           0 0 0 1px #ffffff4d,
-          0 12px 30px -8px #04102c80;
+          0 12px 30px -8px #2c190480;
         z-index: 16;
       }
       #shelf > * {
@@ -913,8 +899,8 @@
       /* ai */
       .ways {
         position: absolute;
-        left: 72px;
-        right: 40px;
+        left: 48px;
+        right: 48px;
         top: 172px;
         height: 322px;
         display: grid;
@@ -938,9 +924,9 @@
       .way:hover {
         transform: translateY(-3px);
         box-shadow:
-          0 0 0 1.5px #bfe2ff,
+          0 0 0 1.5px #fae1c4,
           inset 0 1px 0 #ffffff40,
-          0 30px 50px -16px #020715cc;
+          0 30px 50px -16px #150c02cc;
       }
       .way strong {
         font-size: var(--size-heading);
@@ -962,11 +948,19 @@
       .way.big {
         grid-row: 1/3;
         padding: 26px;
-        background: linear-gradient(165deg, #3d9bff, #1e63e6 55%, #2b3fcb);
+        background: linear-gradient(
+          165deg,
+          var(--color-accent),
+          color-mix(
+            in srgb,
+            var(--color-accent) 55%,
+            var(--color-surface-bottom)
+          )
+        );
         box-shadow:
           0 0 0 1px #ffffff40,
           inset 0 1px 0 #ffffff66,
-          0 30px 60px -18px #0b3fae;
+          0 30px 60px -18px #ab620e;
       }
       .way.big strong {
         font-size: var(--size-title);
@@ -975,7 +969,7 @@
       }
       .way.big p {
         font-size: var(--size-body);
-        color: #eaf4ff;
+        color: #fdf5ec;
       }
       .way.big svg.i {
         width: 34px;
@@ -993,8 +987,8 @@
       }
       .card {
         position: absolute;
-        left: 72px;
-        right: 40px;
+        left: 48px;
+        right: 48px;
         top: 176px;
         border-radius: var(--radius-sheet);
         padding: 10px 24px;
@@ -1075,7 +1069,7 @@
         display: block;
         height: 100%;
         width: 0;
-        background: linear-gradient(90deg, var(--color-sky), #9be7ff);
+        background: linear-gradient(90deg, var(--color-sky), #f7d0a3);
         border-radius: var(--radius-small);
       }
       .key {
@@ -1119,7 +1113,7 @@
         z-index: 30;
         display: grid;
         place-items: center;
-        background: #040a1c66;
+        background: #1c110466;
         animation: fade 0.25s;
       }
       @keyframes fade {
@@ -1131,7 +1125,7 @@
         width: 270px;
         border-radius: 26px;
         padding: 20px 16px 16px;
-        background: #33415ef2;
+        background: #5e4a33f2;
         backdrop-filter: blur(40px);
         box-shadow:
           0 0 0 1px #ffffff2b,
@@ -1169,32 +1163,32 @@
         font-weight: 550;
       }
       .alert button.y {
-        background: #2f8bff;
+        background: #ef9d3f;
       }
       .browser {
         width: 430px;
         border-radius: 16px;
         overflow: hidden;
         background: #fff;
-        color: #17202f;
+        color: #2f2417;
         box-shadow: 0 40px 90px #000a;
         animation: pop 0.45s var(--ease-out);
       }
       .browser .tb {
         height: 40px;
-        background: #eef1f5;
+        background: #f5f2ee;
         display: flex;
         align-items: center;
         gap: 7px;
         padding: 0 14px;
         font-size: var(--size-caption);
-        color: #516077;
+        color: #776551;
       }
       .browser .tb i {
         width: 11px;
         height: 11px;
         border-radius: 50%;
-        background: #cfd6df;
+        background: #dfd8cf;
       }
       .browser .tb span {
         margin: 0 auto;
@@ -1213,14 +1207,14 @@
       }
       .browser p {
         font-size: var(--size-label);
-        color: #56637a;
+        color: #7a6956;
         margin-bottom: 22px;
       }
       .browser .pg button {
         width: 100%;
         height: 44px;
         border-radius: 22px;
-        background: #111a28;
+        background: #281d11;
         color: #fff;
         font-weight: 600;
       }
@@ -1238,7 +1232,7 @@
         width: 608px;
         height: 424px;
         border-radius: 20px;
-        background: #1f2430;
+        background: #30281f;
         box-shadow:
           0 0 0 1px #ffffff2b,
           0 50px 100px #000a;
@@ -1249,7 +1243,7 @@
         animation: in 0.5s var(--ease-out);
       }
       .side {
-        background: #2b3242;
+        background: #42372b;
         padding: 46px 10px 10px;
         position: relative;
       }
@@ -1269,7 +1263,7 @@
       .side div {
         padding: 6px 10px;
         border-radius: 8px;
-        color: #dbe3f1;
+        color: #f1e7db;
         display: flex;
         gap: 9px;
         align-items: center;
@@ -1279,10 +1273,10 @@
         width: 18px;
         height: 18px;
         border-radius: 5px;
-        background: var(--c, #6b7790);
+        background: var(--c, #907f6b);
       }
       .side .on {
-        background: #3f82f7;
+        background: #f0a146;
         color: #fff;
       }
       .main {
@@ -1296,22 +1290,22 @@
       }
       .main > p {
         font-size: var(--size-caption);
-        color: #aeb9cc;
+        color: #ccbeae;
         line-height: 1.4;
         margin-bottom: 12px;
       }
       .list {
         border-radius: 12px;
-        background: #2a303e;
+        background: #3e352a;
         transition:
           box-shadow 0.2s,
           background 0.2s;
       }
       .list.hot {
         box-shadow:
-          0 0 0 2.5px #4da3ff,
-          0 0 40px #268bff66;
-        background: #2c3b58;
+          0 0 0 2.5px #f2ab5a,
+          0 0 40px #ef993666;
+        background: #58432c;
       }
       .app {
         display: flex;
@@ -1345,7 +1339,7 @@
         width: 36px;
         height: 21px;
         border-radius: var(--radius-control);
-        background: #59637a;
+        background: #7a6b59;
         position: relative;
         transition: background 0.3s;
         flex: none;
@@ -1396,7 +1390,7 @@
         border-radius: var(--radius-card);
         display: block;
         pointer-events: none;
-        box-shadow: 0 12px 26px -6px #0a3fb8;
+        box-shadow: 0 12px 26px -6px #b3660f;
       }
       .tile .gh {
         position: absolute;
@@ -1462,8 +1456,8 @@
       /* shortcut */
       .keys {
         position: absolute;
-        left: 72px;
-        right: 40px;
+        left: 48px;
+        right: 48px;
         top: 96px;
         height: 220px;
         display: flex;
@@ -1478,20 +1472,20 @@
         position: relative;
         text-align: left;
         padding: 18px 20px;
-        color: #16305c;
+        color: #5c3b16;
         font-size: var(--size-heading);
         font-weight: 560;
         letter-spacing: -0.01em;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background: linear-gradient(175deg, #fff, #d7e7fa);
+        background: linear-gradient(175deg, #fff, #faead7);
         box-shadow:
           inset 0 2px 0 #fff,
-          inset 0 -3px 6px #8fb3de66,
-          0 14px 0 #8eacd2,
-          0 15px 0 1px #6b8cb8,
-          0 40px 50px -8px #020715cc;
+          inset 0 -3px 6px #deb98f66,
+          0 14px 0 #d2b28e,
+          0 15px 0 1px #b8946b,
+          0 40px 50px -8px #150c02cc;
         transition:
           transform 0.14s,
           box-shadow 0.14s;
@@ -1504,11 +1498,11 @@
         transform: translateY(11px);
         box-shadow:
           inset 0 2px 0 #fff,
-          inset 0 -2px 6px #8fb3de88,
-          0 3px 0 #8eacd2,
-          0 4px 0 1px #6b8cb8,
-          0 14px 24px -4px #020715cc,
-          0 0 70px #66d7ffaa;
+          inset 0 -2px 6px #deb98f88,
+          0 3px 0 #d2b28e,
+          0 4px 0 1px #b8946b,
+          0 14px 24px -4px #150c02cc,
+          0 0 70px #f4b771aa;
       }
       .win .kc {
         border-radius: 12px;
@@ -1549,8 +1543,8 @@
         border: 3px solid var(--color-sky);
         border-radius: var(--radius-card);
         box-shadow:
-          0 0 0 5px #268bff33,
-          0 0 30px #268bff88;
+          0 0 0 5px #ef993633,
+          0 0 30px #ef993688;
         animation: ring 0.6s var(--ease-out);
         pointer-events: none;
         z-index: 3;
@@ -1576,17 +1570,17 @@
       }
       /* the person's own desktop */
       #daily {
-        --w: #fbfdff;
-        --w2: #edf3fa;
-        --t: #17263f;
-        --t2: #5b6d8a;
-        --l: #0a235016;
+        --w: #fffdfb;
+        --w2: #faf4ed;
+        --t: #3f2c17;
+        --t2: #8a745b;
+        --l: #502f0a16;
       }
       #daily.dark {
-        --w: #1c2230;
-        --w2: #272f3f;
-        --t: #eef4ff;
-        --t2: #a3b3cd;
+        --w: #30271c;
+        --w2: #3f3427;
+        --t: #fef7ef;
+        --t2: #cdb9a3;
         --l: var(--color-fill);
       }
       #wall,
@@ -1609,8 +1603,8 @@
         background: var(--w);
         color: var(--t);
         box-shadow:
-          0 0 0 1px #0a235014,
-          0 40px 80px -20px #030814a0;
+          0 0 0 1px #502f0a14,
+          0 40px 80px -20px #140c03a0;
         overflow: hidden;
         display: grid;
         animation: in 0.5s var(--ease-out);
@@ -1646,7 +1640,7 @@
         background: var(--c);
       }
       .dw .sd .on {
-        background: #2f7df6;
+        background: #ef9936;
         color: #fff;
       }
       .dw::before {
@@ -1718,25 +1712,25 @@
         font-weight: 600;
       }
       .opt.on i {
-        box-shadow: 0 0 0 3px #2f7df6;
+        box-shadow: 0 0 0 3px #ef9936;
       }
       .look i {
         height: 104px;
-        background: linear-gradient(#6fb8f7, #d6ecfd) !important;
+        background: linear-gradient(#f4b772, #fcebd7) !important;
         align-items: end;
       }
       .look.n i {
-        background: linear-gradient(#081535, #2b5a9c) !important;
+        background: linear-gradient(#352008, #9c672b) !important;
       }
       .look i::after {
         content: "";
         width: 72%;
         height: 66px;
         border-radius: 8px 8px 0 0;
-        background: linear-gradient(#dce6f2 14px, #fff 14px);
+        background: linear-gradient(#f2e8dc 14px, #fff 14px);
       }
       .look.n i::after {
-        background: linear-gradient(#323b4e 14px, #1c2230 14px);
+        background: linear-gradient(#4e4132 14px, #30271c 14px);
       }
       .rowz {
         margin-top: 24px;
@@ -1770,7 +1764,7 @@
         font-size: var(--size-system);
         line-height: 1.25;
         color: #fff;
-        text-shadow: 0 1px 3px #04102cc0;
+        text-shadow: 0 1px 3px #2c1904c0;
         transition:
           transform 0.7s cubic-bezier(0.5, 0, 0.2, 1),
           opacity 0.25s 0.5s;
@@ -1784,7 +1778,7 @@
         background: var(--g);
         box-shadow:
           0 0 0 2px #fff,
-          0 6px 14px -4px #04102c90;
+          0 6px 14px -4px #2c190490;
         position: relative;
         overflow: hidden;
       }
@@ -1805,20 +1799,20 @@
         width: 36px;
         height: 46px;
         background: #fff;
-        box-shadow: 0 6px 14px -4px #04102c90;
+        box-shadow: 0 6px 14px -4px #2c190490;
       }
       .ico.doc i::after {
         left: 7px;
         right: 7px;
-        background: #9db2cd;
+        background: #cdb79d;
         box-shadow:
-          0 8px #c4d2e4,
-          0 16px #c4d2e4;
+          0 8px #e4d5c4,
+          0 16px #e4d5c4;
       }
       .ico.fold i {
         overflow: visible;
-        box-shadow: 0 8px 16px -4px #04102c90;
-        background: linear-gradient(#8fd0ff, #4aa5f5);
+        box-shadow: 0 8px 16px -4px #2c190490;
+        background: linear-gradient(#f7ca97, #f1a54e);
         width: 58px;
         height: 42px;
         margin-top: 4px;
@@ -1830,18 +1824,18 @@
         width: 25px;
         height: 9px;
         border-radius: 5px 5px 0 0;
-        background: #6fbdfb;
+        background: #f4b976;
         box-shadow: none;
       }
       .ico.fold {
         animation: pop 0.5s var(--ease-out);
       }
       .ico.sel i {
-        outline: 3px solid #2f8bff;
+        outline: 3px solid #ef9d3f;
         outline-offset: 4px;
       }
       .ico.sel span {
-        background: #2f7df6;
+        background: #ef9936;
         border-radius: 4px;
         padding: 1px 5px;
         box-decoration-break: clone;
@@ -1896,7 +1890,7 @@
         font-size: var(--size-caption);
       }
       .gs .tabs {
-        background: #dde5f0;
+        background: #f0e7dd;
         display: flex;
         align-items: flex-end;
         padding-left: 84px;
@@ -1978,8 +1972,8 @@
         margin-left: auto;
         height: 30px;
         border-radius: 15px;
-        background: #c9e5ff;
-        color: #0b3563;
+        background: #fbe6cd;
+        color: #633a0b;
         font-weight: 600;
         padding: 0 16px;
         display: grid;
@@ -2194,7 +2188,7 @@
       /* things to say */
       .hd {
         padding: 15px 20px;
-        border-bottom: 1px solid #0a235014;
+        border-bottom: 1px solid #502f0a14;
         font-weight: 640;
         font-size: var(--size-lead);
       }
@@ -2227,17 +2221,18 @@
       }
       .cl p {
         font-size: var(--size-caption);
-        color: #5a6c8a;
+        color: #8a745a;
         line-height: 1.4;
         margin-top: 1px;
       }
       .micbig {
+        color: var(--color-on-light);
         width: 112px;
         height: 112px;
         border-radius: 50%;
         background: linear-gradient(
           160deg,
-          #8be4ff,
+          #f6c894,
           var(--color-sky) 55%,
           var(--color-indigo)
         );
@@ -2245,9 +2240,9 @@
         place-items: center;
         box-shadow:
           inset 0 2px 0 #ffffff80,
-          0 0 0 12px #66d7ff1f,
-          0 0 0 28px #66d7ff12,
-          0 30px 60px #0b3fae;
+          0 0 0 12px #f4b7711f,
+          0 0 0 28px #f4b77112,
+          0 30px 60px #ab620e;
         transition: transform 0.3s var(--ease-out);
       }
       .micbig:hover {
@@ -2264,20 +2259,20 @@
         0% {
           box-shadow:
             inset 0 2px 0 #ffffff80,
-            0 0 0 0 #66d7ff88,
-            0 30px 60px #0b3fae;
+            0 0 0 0 #f4b77188,
+            0 30px 60px #ab620e;
         }
         70%,
         100% {
           box-shadow:
             inset 0 2px 0 #ffffff80,
-            0 0 0 46px #66d7ff00,
-            0 30px 60px #0b3fae;
+            0 0 0 46px #f4b77100,
+            0 30px 60px #ab620e;
         }
       }
       .micbig.no {
         animation: none;
-        background: linear-gradient(160deg, #5f6f8e, #36435f);
+        background: linear-gradient(160deg, #8e785f, #5f4c36);
         box-shadow:
           inset 0 2px 0 #ffffff40,
           0 0 0 12px #ffffff0d;
@@ -2289,7 +2284,7 @@
         height: 5px;
         border-radius: var(--radius-small);
         background: #fff;
-        box-shadow: 0 0 0 4px #475672;
+        box-shadow: 0 0 0 4px #725e47;
         transform: rotate(45deg);
       }
       .st.no {
@@ -2328,7 +2323,7 @@
       }
       .btn.hit {
         transform: scale(0.95);
-        background: #bfe2ff !important;
+        background: #fae1c4 !important;
       }
       .sum button {
         background: #fff3d6;
@@ -2340,7 +2335,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 8px 24px -10px #0a3f9455;
+        box-shadow: 0 8px 24px -10px #92530c55;
       }
       .sum button u {
         text-underline-offset: 3px;
@@ -2352,8 +2347,8 @@
         position: relative;
         border-radius: 10px;
         box-shadow:
-          0 0 0 2.5px #4da3ff,
-          0 0 34px #268bff77;
+          0 0 0 2.5px #f2ab5a,
+          0 0 34px #ef993677;
         cursor: pointer;
         width: 100%;
         text-align: left;
@@ -2367,8 +2362,8 @@
       }
       .sum {
         position: absolute;
-        left: 72px;
-        right: 40px;
+        left: 48px;
+        right: 48px;
         top: 196px;
         display: flex;
         gap: 10px;
@@ -2377,7 +2372,7 @@
       .sum span {
         background: #ffffffb8;
         backdrop-filter: blur(20px);
-        color: #12326a;
+        color: #6a4112;
         border-radius: 20px;
         padding: 9px 16px 9px 11px;
         font-size: var(--size-label);
@@ -2385,7 +2380,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 8px 24px -10px #0a3f9455;
+        box-shadow: 0 8px 24px -10px #92530c55;
       }
       .sum .st {
         width: 20px;
@@ -2401,7 +2396,7 @@
         width: 104px;
         height: 104px;
         border-radius: 27px;
-        box-shadow: 0 30px 50px -14px #0a3f94b0;
+        box-shadow: 0 30px 50px -14px #92530cb0;
         animation: rise 1.3s var(--ease-out) both;
       }
       @keyframes rise {
@@ -2415,15 +2410,15 @@
         align-items: center;
         gap: 10px;
         font-size: var(--size-label);
-        color: #12326a;
+        color: #6a4112;
         font-weight: 550;
       }
       .tog .sw {
         margin: 0;
-        background: #7d9cc4;
+        background: #c4a37d;
       }
       .tog .sw.on {
-        background: #0f5fe0;
+        background: #dd7e12;
       }
 
       #daily {
@@ -2652,8 +2647,8 @@
         border-radius: var(--radius-control);
         display: grid;
         place-items: center;
-        background: linear-gradient(#fff, #d7e7fa);
-        box-shadow: 0 4px 0 #8eacd2;
+        background: linear-gradient(#fff, #faead7);
+        box-shadow: 0 4px 0 #d2b28e;
         color: var(--color-on-light);
         font-size: var(--size-body);
         font-weight: 600;
@@ -2726,8 +2721,8 @@
       .pic {
         height: 104px;
         border-radius: var(--radius-tile);
-        background: #eef4fb;
-        color: #17263f;
+        background: #fbf5ee;
+        color: #3f2c17;
         margin: 0 0 14px;
         position: relative;
         overflow: hidden;
@@ -2752,8 +2747,8 @@
         width: 120px;
         height: 8px;
         border-radius: 4px;
-        background: #c9d7e8;
-        box-shadow: 0 15px #dbe5f0;
+        background: #e8dac9;
+        box-shadow: 0 15px #f0e6db;
       }
       /* marks drawn on the person's screen */
       .mk {
@@ -2773,7 +2768,7 @@
         white-space: nowrap;
         box-shadow:
           0 0 0 2px #ffffffd9,
-          0 12px 24px -8px #02103080;
+          0 12px 24px -8px #2e1a0480;
       }
       .mk.pt::before {
         content: "";
@@ -2782,7 +2777,7 @@
         top: 2px;
         width: 26px;
         height: 26px;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 106 84'%3E%3Cpath fill='%231763e6' stroke='%23fff' stroke-width='8' stroke-linejoin='round' d='M18 87 65 29q4-5 7 1l37 57-38-24z'/%3E%3C/svg%3E")
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 106 84'%3E%3Cpath fill='%23b4500b' stroke='%23fff' stroke-width='8' stroke-linejoin='round' d='M35 95 65 29q4-5 7 1l31 65-34-17z'/%3E%3C/svg%3E")
           center/contain no-repeat;
       }
       .mk.pt.up::before {
@@ -2797,7 +2792,7 @@
         border-radius: var(--radius-control);
         box-shadow:
           0 0 0 2px #ffffffd9,
-          0 0 24px #268bff66;
+          0 0 24px #ef993666;
       }
       .mk.li {
         height: 4px;
@@ -2818,7 +2813,7 @@
         place-items: center;
         box-shadow:
           0 0 0 2px #ffffffe6,
-          0 5px 12px -3px #02103090;
+          0 5px 12px -3px #2e1a0490;
         font-variant-numeric: tabular-nums;
       }
       /* Linux */
@@ -2868,7 +2863,7 @@
         font-size: var(--size-caption);
       }
       .gno .sc1 button[aria-pressed="true"] {
-        box-shadow: inset 0 0 0 2px #78aeed;
+        box-shadow: inset 0 0 0 2px #edb678;
       }
       .gno .sc1 i {
         display: block;
@@ -2876,7 +2871,7 @@
         height: 46px;
         margin: 0 auto 8px;
         border-radius: 6px;
-        background: linear-gradient(160deg, #5aa6f3, #2b5ac2);
+        background: linear-gradient(160deg, #f2ac5b, #c27c2b);
       }
       .gno label {
         display: flex;
@@ -2935,22 +2930,27 @@
     <div id="fit">
       <div id="stage">
         <div id="menubar">
-          <b class="m">Opensky</b><span class="m">File</span
+          <b class="m">Saydesk</b><span class="m">File</span
           ><span class="m">Edit</span><span class="m">View</span
-          ><span class="w" style="--c: #58b6ff"></span
-          ><span class="w" style="--c: #e9eef6"></span
+          ><span class="w" style="--c: #f2b065"></span
+          ><span class="w" style="--c: #f6f0e9"></span
           ><span class="w" style="--c: #f0b44c"></span
           ><span class="w" style="--c: #47b39c"></span
           ><button
             class="w"
             id="tb"
             data-a="openbar"
-            aria-label="Opensky in the taskbar"
+            aria-label="Saydesk in the taskbar"
           ></button
-          ><button id="tray" data-a="tray" aria-label="Opensky menu">
-            <svg viewBox="14 22 98 78">
-              <path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z" />
-              <path fill="#ffffffa6" d="m38 95 33-24 23 17-24-6z" />
+          ><button id="tray" data-a="tray" aria-label="Saydesk menu">
+            <svg viewBox="14 14 100 100">
+              <g fill="#fff">
+                <rect x="22.5" y="51.0" width="11" height="26" rx="5.5" />
+                <rect x="40.5" y="35.0" width="11" height="58" rx="5.5" />
+                <rect x="58.5" y="21.0" width="11" height="86" rx="5.5" />
+                <rect x="76.5" y="41.0" width="11" height="46" rx="5.5" />
+                <rect x="94.5" y="52.0" width="11" height="24" rx="5.5" />
+              </g>
             </svg></button
           ><i>9:41</i>
         </div>
@@ -2986,6 +2986,8 @@
       </div>
       <div id="modes"></div>
     </div>
+    <script src="../app/wave.js"></script>
+    <script src="../app/scene.js"></script>
     <script>
       // What someone typed shows as it is, never as markup.
       const plain = (value) =>
@@ -2995,7 +2997,7 @@
       const ICON =
         "data:image/svg+xml," +
         encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="s" x2=".8" y2="1"><stop stop-color="#66d7ff"/><stop offset=".55" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient></defs><rect width="128" height="128" rx="32" fill="url(#s)"/><path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/><path fill="#b8ebff" d="m38 95 33-24 23 17-24-6z"/></svg>',
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="warm" x2=".8" y2="1"><stop stop-color="#ffc46b"/><stop offset=".55" stop-color="#ffab2e"/><stop offset="1" stop-color="#f0743a"/></linearGradient></defs><rect width="128" height="128" rx="32" fill="url(#warm)"/><g fill="#2a1a08"><rect x="22.5" y="51.0" width="11" height="26" rx="5.5"/><rect x="40.5" y="35.0" width="11" height="58" rx="5.5"/><rect x="58.5" y="21.0" width="11" height="86" rx="5.5"/><rect x="76.5" y="41.0" width="11" height="46" rx="5.5"/><rect x="94.5" y="52.0" width="11" height="24" rx="5.5"/></g></svg>',
         );
       const img = `<img src="${ICON}" alt="">`;
       const I = {
@@ -3016,7 +3018,7 @@
           '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2.500"/><path d="M12 15V9m-3 2.500L12 8.500l3 3"/></svg>',
         end: '<svg class="i" viewBox="0 0 24 24"><path d="M4 14c0-6 16-6 16 0l-1 2-4-1v-2.500a12 12 0 0 0-6 0V15l-4 1z" fill="currentColor"/></svg>',
         send: '<svg class="i" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>',
-        cur: '<svg viewBox="12 20 102 80"><path fill="var(--color-accent)" fill-opacity=".82" stroke="#fff" stroke-width="7" stroke-linejoin="round" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>',
+        cur: '<svg viewBox="12 20 102 80"><path fill="var(--color-accent)" fill-opacity=".82" stroke="#fff" stroke-width="7" stroke-linejoin="round" d="M35 95 65 29q4-5 7 1l31 65-34-17z"/></svg>',
       };
       $("#tb").innerHTML = img;
       const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -3108,168 +3110,10 @@
           );
         }
       }
-      const hash = (n) => {
-          const s = Math.sin(n * 127.1) * 43758.5453;
-          return s - Math.floor(s);
-        },
-        vn = (x) => {
-          const i = Math.floor(x),
-            f = x - i,
-            u = f * f * (3 - 2 * f);
-          return hash(i) * (1 - u) + hash(i + 1) * u;
-        };
-      const ridge = (x, s) => {
-        let v = 0,
-          a = 0.56,
-          f = 1;
-        for (let o = 0; o < 6; o++) {
-          v += a * (1 - Math.abs(2 * vn(x * f + s + o * 17) - 1));
-          a *= 0.46;
-          f *= 2.07;
-        }
-        return v;
-      };
-      const L = [
-        [292, 150, 0.011, 3],
-        [342, 140, 0.0125, 41],
-        [396, 128, 0.0105, 87],
-        [462, 112, 0.0095, 133],
-        [540, 96, 0.008, 211],
-      ].map(([y, a, f, s]) => ({
-        y,
-        a,
-        h: Array.from({ length: 241 }, (_, i) => ridge(i * 3 * f, s)),
-      }));
-      const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)),
-        mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t),
-        css = (c, a = 1) => `rgba(${c.map(Math.round)},${a})`;
-      const K = [
-        [0, "#050a1c", "#0e2554", "#3a72b4", "#040819"],
-        [0.5, "#08205a", "#1d5dc0", "#8fcbf6", "#051233"],
-        [1, "#0f5bd6", "#49a5f8", "#d9f2ff", "#123c86"],
-      ].map((k) => [k[0], ...k.slice(1).map(hex)]);
-      const pal = (a) => {
-        const i = a < 0.5 ? 0 : 1,
-          t = (a - K[i][0]) / 0.5;
-        return [1, 2, 3, 4].map((j) => mix(K[i][j], K[i + 1][j], t));
-      };
-      const ss = (a, b, x) => {
-        x = Math.max(0, Math.min(1, (x - a) / (b - a)));
-        return x * x * (3 - 2 * x);
-      };
-      const puff = (seed, flat) => {
-        const c = document.createElement("canvas");
-        c.width = 420;
-        c.height = 200;
-        const g = c.getContext("2d");
-        for (const [col, dy] of [
-          ["130,178,232", 14],
-          ["255,255,255", 0],
-        ])
-          for (let i = 0; i < 64; i++) {
-            const u = hash(seed + i) + hash(seed + i + 99) - 1,
-              x = 210 + u * 165,
-              r = (16 + hash(seed + i * 3) * 36) * (1 - Math.abs(u) * 0.5),
-              y =
-                142 -
-                hash(seed + i * 7) * (flat ? 20 : 74) * (1 - Math.abs(u)) +
-                dy;
-            const q = g.createRadialGradient(x, y - r * 0.25, 0, x, y, r);
-            q.addColorStop(0, `rgba(${col},.5)`);
-            q.addColorStop(1, `rgba(${col},0)`);
-            g.fillStyle = q;
-            g.fillRect(x - r, y - r, 2 * r, 2 * r);
-          }
-        return c;
-      };
-      const CL = [puff(5), puff(23), puff(61), puff(90, 1)];
       function draw(t, w = scene.width) {
         alt += (altTo - alt) * (still ? 1 : 0.022);
         if (Math.abs(altTo - alt) < 0.0005) alt = altTo;
-        const [top, mid, hor, ink] = pal(alt),
-          k = w / 720;
-        cx.setTransform(k, 0, 0, k, 0, 0);
-        let g = cx.createLinearGradient(0, 0, 0, 470);
-        g.addColorStop(0, css(top));
-        g.addColorStop(0.55, css(mid));
-        g.addColorStop(1, css(hor));
-        cx.fillStyle = g;
-        cx.fillRect(0, 0, 720, 600);
-        const sa = 1 - ss(0.1, 0.5, alt);
-        if (sa > 0)
-          for (let i = 0; i < 120; i++) {
-            const y = hash(i + 9) * 340;
-            cx.fillStyle = `rgba(225,240,255,${sa * (0.2 + 0.7 * hash(i + 50)) * (1 - y / 400) * (0.75 + 0.25 * Math.sin(t / 900 + i))})`;
-            const r = hash(i + 200) > 0.93 ? 1.9 : 1.05;
-            cx.fillRect(hash(i) * 720, y + alt * 90, r, r);
-          }
-        g = cx.createRadialGradient(
-          540,
-          330 - alt * 60,
-          0,
-          540,
-          330 - alt * 60,
-          380,
-        );
-        g.addColorStop(0, css(mix(hor, [255, 255, 255], 0.5), 0.5));
-        g.addColorStop(1, css(hor, 0));
-        cx.fillStyle = g;
-        cx.fillRect(0, 0, 720, 600);
-        const fall = ss(0.68, 1, alt);
-        L.forEach((l, d) => {
-          const dy = alt * 26 * d + fall * (120 + d * 95),
-            c = mix(mix(hor, mid, 0.35), ink, [0.2, 0.42, 0.63, 0.83, 0.97][d]),
-            px = ((t / 1000) * (0.4 + d * 0.35)) % 360;
-          cx.beginPath();
-          cx.moveTo(0, 600);
-          for (let i = 0; i <= 240; i++) {
-            const x = i * 3,
-              w =
-                d > 1
-                  ? level *
-                    (d - 1) *
-                    16 *
-                    Math.sin(i * 0.21 + t / 110 + d) *
-                    Math.exp(-Math.pow((x - 360) / 230, 2))
-                  : 0;
-            cx.lineTo(x, l.y + dy - (l.h[i] - 0.42) * l.a * 1.5 - w);
-          }
-          cx.lineTo(720, 600);
-          cx.closePath();
-          g = cx.createLinearGradient(0, l.y + dy - 80, 0, l.y + dy + 130);
-          g.addColorStop(0, css(c));
-          g.addColorStop(1, css(mix(c, hor, d < 4 ? 0.42 - d * 0.08 : 0)));
-          cx.fillStyle = g;
-          cx.fill();
-          cx.strokeStyle = css(mix(c, [255, 255, 255], 0.5), 0.34 - d * 0.06);
-          cx.lineWidth = 1;
-          cx.stroke();
-          if (d < 4 && alt < 0.9) {
-            cx.globalAlpha = 0.13 * (1 - fall);
-            cx.drawImage(CL[3], -60 + px - 180, l.y + dy - 70, 560, 150);
-            cx.drawImage(CL[3], 330 + px - 180, l.y + dy - 60, 560, 150);
-            cx.globalAlpha = 1;
-          }
-        });
-        const ca = ss(0.66, 0.98, alt);
-        if (ca > 0) {
-          cx.globalAlpha = ca;
-          for (let r = 0; r < 5; r++)
-            for (let i = 0; i < 6; i++) {
-              const s = 0.9 + r * 0.32,
-                x =
-                  ((i * 190 + r * 83 + (t / 1000) * (2 + r * 2.2)) % 1140) -
-                  330,
-                y = 292 + r * 62 + (1 - ca) * 260;
-              cx.drawImage(CL[(i + r) % 3], x, y, 420 * s * 0.8, 200 * s * 0.8);
-            }
-          cx.globalAlpha = 1;
-          g = cx.createLinearGradient(0, 400, 0, 560);
-          g.addColorStop(0, "rgba(236,247,255,0)");
-          g.addColorStop(1, `rgba(236,247,255,${0.96 * ca})`);
-          cx.fillStyle = g;
-          cx.fillRect(0, 400, 720, 200);
-        }
+        paintScene(cx, w / 720, alt, t, level);
       }
       function wave(c, t) {
         const r = Math.min(2, devicePixelRatio * scale) || 1;
@@ -3279,26 +3123,7 @@
         }
         const g = c.getContext("2d");
         g.setTransform(r, 0, 0, r, 0, 0);
-        g.clearRect(0, 0, 132, 34);
-        [
-          [0.5, "#66d7ff55", 1.7],
-          [1, "#eaf7ff", 1],
-        ].forEach(([s, col, ph]) => {
-          g.beginPath();
-          g.moveTo(0, 32);
-          for (let x = 0; x <= 132; x += 2) {
-            const e = Math.sin((Math.PI * x) / 132),
-              n = ridge(x * 0.034 + t / (900 * ph), 5 + ph * 9);
-            g.lineTo(
-              x,
-              32 - e * (3 + n * (5 + level * 25)) * (s === 1 ? 0.85 : 1.12),
-            );
-          }
-          g.lineTo(132, 32);
-          g.closePath();
-          g.fillStyle = col;
-          g.fill();
-        });
+        paintWave(g, 132, 34, level, t, ["#ffab2e", "#fff8ee"]);
       }
       function frame(t) {
         const target = talk
@@ -3314,7 +3139,7 @@
 
       /* ---------- pieces ---------- */
       const bar = (st, txt = "", o = {}) =>
-        `<div class="bar glass ${st}" style="--w:${o.w || (st === "listen" ? 264 : 300)}">${img}${st === "listen" ? `<canvas class="rw"></canvas><span class="t"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "talk" ? `<span class="t caret">${txt}</span><canvas class="rw" style="width:76px"></canvas>` : st === "work" ? `<span class="t">${txt}</span><span class="st go"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "rec" ? `<span class="rdot"></span><span class="t">${txt}</span><button class="rnd stop" data-a="stop" aria-label="Stop recording">${I.stop}</button>` : st === "hold" ? `<span class="t">${txt}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>` : st === "miss" ? `<span class="t">${txt}</span><button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>` : st === "wait" ? `<span class="t">${txt}</span>${S.voice ? '<canvas class="rw" style="width:76px"></canvas>' : ""}<button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "ok" ? `<span class="t">${txt}</span><span class="st ok" style="margin-right:8px"></span>` : `<input class="t ask1" aria-label="Ask Opensky" placeholder="${txt || "Ask Opensky…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="${o.close}" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`}</div>`;
+        `<div class="bar glass ${st}" style="--w:${o.w || (st === "listen" ? 264 : 300)}">${img}${st === "listen" ? `<canvas class="rw"></canvas><span class="t"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "talk" ? `<span class="t caret">${txt}</span><canvas class="rw" style="width:76px"></canvas>` : st === "work" ? `<span class="t">${txt}</span><span class="st go"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "rec" ? `<span class="rdot"></span><span class="t">${txt}</span><button class="rnd stop" data-a="stop" aria-label="Stop recording">${I.stop}</button>` : st === "hold" ? `<span class="t">${txt}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>` : st === "miss" ? `<span class="t">${txt}</span><button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>` : st === "wait" ? `<span class="t">${txt}</span>${S.voice ? '<canvas class="rw" style="width:76px"></canvas>' : ""}<button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "ok" ? `<span class="t">${txt}</span><span class="st ok" style="margin-right:8px"></span>` : `<input class="t ask1" aria-label="Ask Saydesk" placeholder="${txt || "Ask Saydesk…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="${o.close}" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`}</div>`;
       const dock = (h) => {
         const d = $("#dock");
         if (h == null) return d.classList.add("up");
@@ -3362,7 +3187,7 @@
       const V = {
         welcome() {
           view(
-            `<div class="demo in" style="display:grid;place-items:center"><div id="wb">${bar("talk", "Put my screenshots in a folder", { w: 420 })}</div></div>${copy("Your computer,<br>by voice", "Say what you want, or type it. Opensky sees your screen and does the clicking.")}${foot('<button class="btn pri" data-a="next">Set up Opensky</button>', false)}`,
+            `<div class="demo in" style="display:grid;place-items:center"><div id="wb">${bar("talk", "Put my screenshots in a folder", { w: 420 })}</div></div>${copy("Your computer,<br>by voice", "Say what you want, or type it. Saydesk sees your screen and does the clicking.")}${foot('<button class="btn pri" data-a="next">Set up Saydesk</button>', false)}`,
           );
           go(async () => {
             for (;;)
@@ -3396,11 +3221,11 @@
         voice() {
           if (S.mute)
             return view(
-              `<div class="demo in" style="display:grid;place-items:center"><div class="micbig" style="animation:none">${I.mic}</div></div>${copy("Voice needs one more step", "This copy of Opensky came without speech. You can add it with a short guide, or type for now.")}${foot('<button class="link" data-a="novoice" style="margin-right:10px">Open the guide</button><button class="btn pri" data-a="novoice">Type for now</button>')}`,
+              `<div class="demo in" style="display:grid;place-items:center"><div class="micbig" style="animation:none">${I.mic}</div></div>${copy("Voice needs one more step", "This copy of Saydesk came without speech. You can add it with a short guide, or type for now.")}${foot('<button class="link" data-a="novoice" style="margin-right:10px">Open the guide</button><button class="btn pri" data-a="novoice">Type for now</button>')}`,
             );
           const no = off("mic") && mac();
           view(
-            `<div class="demo in" style="display:grid;place-items:center"><button class="micbig ${no ? "no" : ""}" data-a="${no ? "micset" : "askmic"}" aria-label="Turn on microphone">${I.mic}</button></div>${no ? copy("The microphone is off", "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky will take you straight to it.") : copy("Let Opensky hear you", mac() ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac." : "Press the button and start talking. Your speech turns into text right on this PC.")}${foot(`<button class="link" data-a="novoice" style="margin-right:10px">${no ? "Type instead" : "Continue without voice"}</button><button class="btn pri" data-a="${no ? "micset" : "askmic"}">${no ? "Open Microphone Settings" : "Turn on microphone"}</button>`)}`,
+            `<div class="demo in" style="display:grid;place-items:center"><button class="micbig ${no ? "no" : ""}" data-a="${no ? "micset" : "askmic"}" aria-label="Turn on microphone">${I.mic}</button></div>${no ? copy("The microphone is off", "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Saydesk will take you straight to it.") : copy("Let Saydesk hear you", mac() ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac." : "Press the button and start talking. Your speech turns into text right on this PC.")}${foot(`<button class="link" data-a="novoice" style="margin-right:10px">${no ? "Type instead" : "Continue without voice"}</button><button class="btn pri" data-a="${no ? "micset" : "askmic"}">${no ? "Open Microphone Settings" : "Turn on microphone"}</button>`)}`,
           );
         },
         listen() {
@@ -3419,7 +3244,7 @@
           const row = (id, n, s) =>
             `<div class="ln"><span class="st" id="${id}"></span><div>${n}<small>${s}</small></div><span class="r" id="${id}r"></span></div>`;
           view(
-            `${copy("Connecting ChatGPT", "Opensky handles each of these for you.", "top")}<div class="card glass in d2">${row("a", "Add the ChatGPT connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="useChatGPT" disabled>Use ChatGPT</button>')}`,
+            `${copy("Connecting ChatGPT", "Saydesk handles each of these for you.", "top")}<div class="card glass in d2">${row("a", "Add the ChatGPT connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="useChatGPT" disabled>Use ChatGPT</button>')}`,
           );
           go(async () => {
             await sleep(500);
@@ -3443,7 +3268,7 @@
           $("#cr").textContent = "GPT-6.1 Terra";
           $("#view h1").textContent = "ChatGPT is ready";
           $("#view .sub").textContent =
-            "Opensky picked Terra. If a better fit appears on your plan, you’ll get a suggestion.";
+            "Saydesk picked Terra. If a better fit appears on your plan, you’ll get a suggestion.";
           $("#nx").disabled = false;
         },
         local() {
@@ -3482,7 +3307,7 @@
         },
         key() {
           view(
-            `${copy("Paste your API key", "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.", "top")}<div class="card glass in d2"><div class="keyw"><input class="key" id="k" aria-label="API key" placeholder="Paste a key" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button>${[
+            `${copy("Paste your API key", "Saydesk works out who it’s from and suggests a model. You’ll find more in Settings.", "top")}<div class="card glass in d2"><div class="keyw"><input class="key" id="k" aria-label="API key" placeholder="Paste a key" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button>${[
               ["Google", "AIza-sample-key"],
               ["OpenAI", "sk-proj-sample-key"],
               ["OpenRouter", "sk-or-sample-key"],
@@ -3586,7 +3411,7 @@
             return `<${tag} class="ln" ${on ? "" : `data-p="${k}"`} style="padding:20px 0"><span class="st ${on ? "ok" : P[k] === false ? "no" : ""}" style="width:30px;height:30px"></span><div style="font-size:var(--size-heading);font-weight:600">${t}<small style="font-weight:450">${P[k] === false ? x : d}</small></div><span class="r">${on ? "On" : '<span class="btn sec sm">Turn on</span>'}</span></${tag}>`;
           };
           view(
-            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Opensky help on screen", all ? "Say or press Stop at any time to end what Opensky is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Opensky into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card glass in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Opensky can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Opensky can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
+            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Saydesk help on screen", all ? "Say or press Stop at any time to end what Saydesk is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Saydesk into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card glass in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Saydesk can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Saydesk can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
           );
         },
         shortcut() {
@@ -3644,7 +3469,7 @@
             dock(
               sheet(
                 bar("idle"),
-                `<b style="font-size:var(--size-heading)">${see ? "Opensky can’t see your screen" : "Opensky isn’t allowed to click"}</b><p style="color:var(--color-text-2);margin:4px 0 16px">Turn on “${see ? "See your screen" : "Click and type"}” and it will finish this for you.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-a="later">Not now</button><button class="btn pri" style="flex:1" data-p="${miss}">Turn on</button></div>`,
+                `<b style="font-size:var(--size-heading)">${see ? "Saydesk can’t see your screen" : "Saydesk isn’t allowed to click"}</b><p style="color:var(--color-text-2);margin:4px 0 16px">Turn on “${see ? "See your screen" : "Click and type"}” and it will finish this for you.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-a="later">Not now</button><button class="btn pri" style="flex:1" data-p="${miss}">Turn on</button></div>`,
               ),
             );
             return;
@@ -3680,7 +3505,7 @@
               '<span class="ring"><b>Click this one</b></span>',
             );
             dock(bar("ok", "It’s on the left", { w: 270 }));
-            c = ["There it is", "Click it yourself, or ask Opensky to do it."];
+            c = ["There it is", "Click it yourself, or ask Saydesk to do it."];
           }
           if (p === 2) {
             dock(bar("work", "Finding your screenshots", { w: 380 }));
@@ -3734,7 +3559,7 @@
         ready() {
           dock();
           view(`<img class="logo" src="${ICON}" alt="">
-  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("Opensky is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using Opensky</button>`)}`);
+  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("Saydesk is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using Saydesk</button>`)}`);
         },
         daily(m = "idle") {
           const k = { traymenu: "tray", dockmenu: "dock" }[m];
@@ -3806,7 +3631,7 @@
               dock(
                 sheet(
                   bar("idle"),
-                  `<b style="font-size:var(--size-heading)">Opensky can’t hear you</b><p style="color:var(--color-text-2);margin:4px 0 16px">The microphone was turned off in ${mac() ? "System Settings" : "Windows Settings"}. You can still type.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-m="idle">Type instead</button><button class="btn pri" style="flex:1" data-a="micset">Turn on</button></div>`,
+                  `<b style="font-size:var(--size-heading)">Saydesk can’t hear you</b><p style="color:var(--color-text-2);margin:4px 0 16px">The microphone was turned off in ${mac() ? "System Settings" : "Windows Settings"}. You can still type.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-m="idle">Type instead</button><button class="btn pri" style="flex:1" data-a="micset">Turn on</button></div>`,
                 ),
               ),
             settings: () => dock(PAGES[S.page || "main"]()),
@@ -3826,7 +3651,7 @@
             getting: () =>
               dock(
                 note(
-                  "Getting Opensky 0.10",
+                  "Getting Saydesk 0.10",
                   "You can keep working.",
                   "",
                   '<div class="up1"><i style="width:42%"></i></div>',
@@ -3835,7 +3660,7 @@
             asksless: () =>
               dock(
                 note(
-                  "Opensky asks less now",
+                  "Saydesk asks less now",
                   "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.",
                   b1("Change", 'data-go="settings:ask"') +
                     b2("OK", 'data-m="idle"'),
@@ -3844,7 +3669,7 @@
             checks: () =>
               dock(
                 note(
-                  "Opensky keeps itself up to date",
+                  "Saydesk keeps itself up to date",
                   "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.",
                   b1("Turn off", 'data-checks="off"') +
                     b2("Keep on", 'data-checks="on"'),
@@ -3853,7 +3678,7 @@
             update: () =>
               dock(
                 note(
-                  "Opensky 0.10 is ready",
+                  "Saydesk 0.10 is ready",
                   "It restarts in a few seconds and keeps your settings.",
                   b1("Later", 'data-m="idle"') + b2("Restart", 'data-m="idle"'),
                 ),
@@ -3861,7 +3686,7 @@
             elsewhere: () =>
               dock(
                 note(
-                  "Opensky 0.10 is available",
+                  "Saydesk 0.10 is available",
                   "This copy can’t update itself. Download the new one.",
                   b1("Later", 'data-m="idle"') +
                     b2("View release", 'data-m="idle"'),
@@ -3906,7 +3731,7 @@
               dock(
                 note(
                   "ChatGPT needs a newer connector",
-                  `The one on ${here()} is too old for this model. Opensky adds its own and leaves yours as it is.`,
+                  `The one on ${here()} is too old for this model. Saydesk adds its own and leaves yours as it is.`,
                   b1("Not now", 'data-m="idle"') +
                     b2("Add it", 'data-go="chatgpt"'),
                 ),
@@ -3926,7 +3751,7 @@
               dock(
                 note(
                   "That didn’t work",
-                  "The AI sent something Opensky can’t use. Try again, or use another AI.",
+                  "The AI sent something Saydesk can’t use. Try again, or use another AI.",
                   b1("Use another AI", 'data-pg="switch"') +
                     b2("Try again", 'data-m="work"'),
                 ),
@@ -3935,7 +3760,7 @@
               dock(
                 note(
                   "Did that work?",
-                  "Opensky couldn’t confirm the result. It stopped to avoid a second click.",
+                  "Saydesk couldn’t confirm the result. It stopped to avoid a second click.",
                   b1("Stop", 'data-m="idle"') +
                     b2("Look again", 'data-m="work"'),
                 ),
@@ -3952,7 +3777,7 @@
               dock(
                 note(
                   "No answer, so nothing was sent",
-                  "Opensky waits 24 seconds, then cancels to be safe.",
+                  "Saydesk waits 24 seconds, then cancels to be safe.",
                   b1("Discard", 'data-m="idle"') +
                     b2("Ask me again", 'data-m="approve"'),
                 ),
@@ -3961,7 +3786,7 @@
               go(() =>
                 yesno(
                   "Share this sheet with Sam?",
-                  "Opensky will click “Send” in Google Sheets. Sam will be able to edit.",
+                  "Saydesk will click “Send” in Google Sheets. Sam will be able to edit.",
                   "Cancel",
                   '<div class="pic"><u>Send<span class="ring"></span></u></div>',
                   "Shared with Sam",
@@ -4087,8 +3912,8 @@
         inDock = () => S.where !== "bar";
       const state = () =>
         ({
-          listen: ["Listening", "#66d7ff"],
-          work: ["Reading your budget", "#66d7ff"],
+          listen: ["Listening", "#f4b771"],
+          work: ["Reading your budget", "#f4b771"],
           approve: ["Waiting for you", "#ffc861"],
           blocked: ["Microphone is off", "#ffc861"],
         })[
@@ -4108,17 +3933,17 @@
         $("#shelf").hidden = !(d && mac());
         $("#shelf").innerHTML =
           [
-            "linear-gradient(#7cc5ff,#2f7ff0)",
-            "linear-gradient(#fff,#dfe8f3)",
+            "linear-gradient(#f5c186,#ee9631)",
+            "linear-gradient(#fff,#f3eadf)",
             "linear-gradient(#8fe3a8,#2fae63)",
             "linear-gradient(#ffd983,#f29b38)",
           ]
             .map((c) => `<span style="--c:${c}"></span>`)
             .join("") +
           (inDock()
-            ? `<button id="dk1" data-a="openbar" aria-label="Opensky in the Dock">${img}</button>`
+            ? `<button id="dk1" data-a="openbar" aria-label="Saydesk in the Dock">${img}</button>`
             : "") +
-          '<span style="--c:linear-gradient(#c8d2e0,#8593a8)"></span>';
+          '<span style="--c:linear-gradient(#e0d5c8,#a89885)"></span>';
         for (const e of [$("#tray"), $("#tb"), $("#dk1")])
           if (e) {
             e.classList.toggle("flag", on);
@@ -4136,10 +3961,10 @@
             `<button data-a="${a}">${l}${x ? `<span>${x}</span>` : ""}</button>`;
         m.innerHTML =
           (k === "tray"
-            ? `<div class="top">${img}<div><b>Opensky</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
+            ? `<div class="top">${img}<div><b>Saydesk</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
             : "") +
           (busy ? it("stop", "Stop") : "") +
-          it("openbar", "Ask Opensky", keyName()) +
+          it("openbar", "Ask Saydesk", keyName()) +
           (S.mode === "listen"
             ? it("stop", "Stop listening")
             : busy || off("mic")
@@ -4149,7 +3974,7 @@
           it("settings", "Settings…", mac() ? "⌘ ," : "") +
           (k === "tray" ? it("upd", "Check for updates") : "") +
           "<hr>" +
-          it("quit", "Quit Opensky", mac() && k === "tray" ? "⌘ Q" : "");
+          it("quit", "Quit Saydesk", mac() && k === "tray" ? "⌘ Q" : "");
         m.hidden = false;
         const b = $(
             k === "tray" ? "#tray" : mac() ? "#dk1" : "#tb",
@@ -4176,7 +4001,7 @@
       }
       function gnome() {
         $("#over").innerHTML =
-          `<div class="sheetbg"><div class="gno"><b>Share your screen</b><p>Opensky wants to see and control your screen.</p><div class="sc1"><button aria-pressed="true"><i></i>Built-in display</button><button aria-pressed="false" disabled style="opacity:.5"><i style="opacity:.4"></i>No second display</button></div><label>Allow Remote Interaction<button class="sw on" id="ri" aria-label="Allow Remote Interaction"></button></label><div class="two">${b1("Cancel", 'data-a="gno"')}${b2("Share", 'data-a="gyes"')}</div></div></div>`;
+          `<div class="sheetbg"><div class="gno"><b>Share your screen</b><p>Saydesk wants to see and control your screen.</p><div class="sc1"><button aria-pressed="true"><i></i>Built-in display</button><button aria-pressed="false" disabled style="opacity:.5"><i style="opacity:.4"></i>No second display</button></div><label>Allow Remote Interaction<button class="sw on" id="ri" aria-label="Allow Remote Interaction"></button></label><div class="two">${b1("Cancel", 'data-a="gno"')}${b2("Share", 'data-a="gyes"')}</div></div></div>`;
         $("#ri").onclick = (e) => {
           e.stopPropagation();
           e.currentTarget.classList.toggle("on");
@@ -4245,9 +4070,9 @@
         main() {
           const bad = off("mic") || off("ctl") || off("scr");
           return `<div class="glass sheet">${bar("idle", "", { close: "idle" })}<div class="set in">${link("Your AI", S.ai + ", " + plain(S.model), "", 'data-pg="ai"')}${link("Voice", !S.voice ? "Off" : S.live || (S.ai === "ChatGPT" && S.set.away) ? "Heard by " + S.ai : "Turned into text on " + here(), "", 'data-pg="voice"')}${link("Ask before", ["Moving, sending, buying, deleting", "Every click and keystroke", "Never asks"][S.set.ask || 0], "", 'data-pg="ask"')}${link("Access", bad ? '<span style="color:var(--color-warn)">Something is off</span>' : "Everything is on", "", 'data-pg="access"')}${link("Shortcut", S.set.keys || keyName(), "", 'data-pg="keys"')}${line(
-            "Show Opensky in",
+            "Show Saydesk in",
             "",
-            `<span class="where" role="group" aria-label="Show Opensky in">${[
+            `<span class="where" role="group" aria-label="Show Saydesk in">${[
               ["bar", mac() ? "Menu bar" : "Tray"],
               ["dock", mac() ? "Dock" : "Taskbar"],
               ["both", "Both"],
@@ -4312,7 +4137,7 @@
         voice() {
           return page(
             "Voice",
-            `${line("Voice", S.voice ? "Say it instead of typing" : "You can still type", sw(S.voice, "voice", "Voice"))}${link("Language", ["Automatic", "English", "日本語", "Español", "العربية"][S.set.lang || 0], "", 'data-pg="lang"')}${line("Start listening when Opensky opens", "", sw(S.set.auto !== false, "auto", "Start listening when Opensky opens"))}${line("Start with “Hey Opensky”", S.set.wake ? `The microphone stays on. Only ${here()} listens for it.` : "Say it to begin without touching anything", sw(S.set.wake, "wake", "Start with “Hey Opensky”"))}${
+            `${line("Voice", S.voice ? "Say it instead of typing" : "You can still type", sw(S.voice, "voice", "Voice"))}${link("Language", ["Automatic", "English", "日本語", "Español", "العربية"][S.set.lang || 0], "", 'data-pg="lang"')}${line("Start listening when Saydesk opens", "", sw(S.set.auto !== false, "auto", "Start listening when Saydesk opens"))}${line("Start with “Hey Saydesk”", S.set.wake ? `The microphone stays on. Only ${here()} listens for it.` : "Say it to begin without touching anything", sw(S.set.wake, "wake", "Start with “Hey Saydesk”"))}${
               S.ai === "ChatGPT"
                 ? line(
                     `Turn speech into text on ${here()}`,
@@ -4366,7 +4191,7 @@
                 "Suggested",
               ],
               ["Every click and keystroke", "Slower. You approve each step."],
-              ["Never", "Opensky acts without checking with you."],
+              ["Never", "Saydesk acts without checking with you."],
             ])}<p class="tip ${a === 2 ? "w" : ""}">${a === 2 ? "A wrong click could send, buy or delete something. Stop still works at any time." : "You can always say or press Stop."}</p>`,
           );
         },
@@ -4379,7 +4204,7 @@
             check(
               "Screen capture",
               off
-                ? "Turn on screen access and reopen Opensky."
+                ? "Turn on screen access and reopen Saydesk."
                 : "The test picture was discarded.",
               !off,
             ) +
@@ -4414,7 +4239,7 @@
               .map((x) => `<b>${x}</b>`)
               .join(
                 "",
-              )}</div><p class="tip" style="text-align:center">Opens and hides Opensky from any app.</p><div class="two" style="padding:6px 0 8px">${b1("Change", 'data-pg="keysrec"')}</div>`,
+              )}</div><p class="tip" style="text-align:center">Opens and hides Saydesk from any app.</p><div class="two" style="padding:6px 0 8px">${b1("Change", 'data-pg="keysrec"')}</div>`,
           );
         },
         keysrec() {
@@ -4434,7 +4259,7 @@
         more() {
           return page(
             "More",
-            `${link("What you can say", "Quick commands that skip your AI", "", 'data-pg="cmds"')}${link("Instructions", "How Opensky should work with you", "", 'data-pg="inst"')}${line("One window only", S.set.one ? "Focus the window, open the bar with your shortcut and type “use this window”." : "Keep other windows out of view.", sw(S.set.one, "one", "One window only"))}${line("Slower mouse", "So you can follow along", sw(S.set.slow, "slow", "Slower mouse"))}${line("Share button names", "Helps your AI find things. Names can include private text.", sw(S.set.names, "names", "Share button names"))}${link("Updates", "Up to date", "", 'data-pg="upd"')}${link("Set up again", "", "", 'data-go="welcome"')}`,
+            `${link("What you can say", "Quick commands that skip your AI", "", 'data-pg="cmds"')}${link("Instructions", "How Saydesk should work with you", "", 'data-pg="inst"')}${line("One window only", S.set.one ? "Focus the window, open the bar with your shortcut and type “use this window”." : "Keep other windows out of view.", sw(S.set.one, "one", "One window only"))}${line("Slower mouse", "So you can follow along", sw(S.set.slow, "slow", "Slower mouse"))}${line("Share button names", "Helps your AI find things. Names can include private text.", sw(S.set.names, "names", "Share button names"))}${link("Updates", "Up to date", "", 'data-pg="upd"')}${link("Set up again", "", "", 'data-go="welcome"')}`,
           );
         },
         cmds() {
@@ -4468,14 +4293,14 @@
         upd() {
           return page(
             "Updates",
-            `${line("Opensky 0.9", "Checked today", '<span style="color:var(--color-ok)">Up to date</span>')}${line("Update automatically", "", sw(S.set.daily !== false, "daily", "Update automatically"))}<div class="two" style="padding:10px 0 8px">${b1("Check now", 'data-a="upd"')}</div>`,
+            `${line("Saydesk 0.9", "Checked today", '<span style="color:var(--color-ok)">Up to date</span>')}${line("Update automatically", "", sw(S.set.daily !== false, "daily", "Update automatically"))}<div class="two" style="padding:10px 0 8px">${b1("Check now", 'data-a="upd"')}</div>`,
             "more",
           );
         },
       };
       function browser() {
         $("#over").innerHTML =
-          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect Opensky to ChatGPT?</h2><p>Sign-in happens on OpenAI’s own page.<br>Opensky never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#56637a;margin-top:6px">Cancel</button></div></div></div>`;
+          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect Saydesk to ChatGPT?</h2><p>Sign-in happens on OpenAI’s own page.<br>Saydesk never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#7a6956;margin-top:6px">Cancel</button></div></div></div>`;
       }
       function coach(h, p, b, done) {
         const c = $("#coach");
@@ -4496,7 +4321,7 @@
         ]
           .map(
             ([x, y], i) =>
-              `<div class="ico shot" style="left:${x}px;top:${y}px;--g:linear-gradient(140deg,${["#f2b36b,#d8664f", "#7bc6f5,#2f6fd6", "#8fd6bd,#2d8f86", "#c3b2f2,#6b5bd0", "#f5d77e,#e09a3c", "#8fb4e8,#3a558f", "#f2a0a8,#c4536d", "#9be0ee,#3496b8", "#b9d88a,#5f9a45"][i]})"><i></i><span>Screenshot<br>${[3, 4, 4, 7, 9, 11, 12, 15, 16][i]} Dec</span></div>`,
+              `<div class="ico shot" style="left:${x}px;top:${y}px;--g:linear-gradient(140deg,${["#f2b36b,#d8664f", "#f4bc7c,#d6882f", "#8fd6bd,#2d8f86", "#c3b2f2,#d0995b", "#f5d77e,#e09a3c", "#e8be8f,#8f673a", "#f2a0a8,#c4536d", "#eec79b,#b87a34", "#b9d88a,#5f9a45"][i]})"><i></i><span>Screenshot<br>${[3, 4, 4, 7, 9, 11, 12, 15, 16][i]} Dec</span></div>`,
           )
           .join("") +
         [
@@ -4530,7 +4355,7 @@
                 "Privacy",
               ],
           d = S.dark;
-        return `<div class="dw" style="left:96px;top:112px;width:590px;height:${k ? 330 : 392}px;grid-template-columns:164px 1fr"><div class="sd">${a.map((n, i) => `<div class="${i === 3 + k ? "on" : ""}" style="--c:${i === 3 + k ? "#ffffff66" : ["#3f9bff", "#3f9bff", "#8a94a6", "#5b6ee0", "#49b0ff", "#ef6a7b", "#3f9bff"][i]}">${n}</div>`).join("")}</div><div class="mn"><h3>${a[3 + k]}</h3>${
+        return `<div class="dw" style="left:96px;top:112px;width:590px;height:${k ? 330 : 392}px;grid-template-columns:164px 1fr"><div class="sd">${a.map((n, i) => `<div class="${i === 3 + k ? "on" : ""}" style="--c:${i === 3 + k ? "#ffffff66" : ["#f1a44d", "#f1a44d", "#a6998a", "#e0a25b", "#f1a957", "#ef6a7b", "#f1a44d"][i]}">${n}</div>`).join("")}</div><div class="mn"><h3>${a[3 + k]}</h3>${
           k
             ? `<div class="opts">${[
                 ["Larger Text", 30],
@@ -4545,7 +4370,7 @@
                 .join(
                   "",
                 )}</div><div class="rowz"><div><span>Brightness</span><span>Automatic</span></div><div><span>Night Shift</span><span>Sunset to sunrise</span></div></div>`
-            : `<div class="opts"><div class="opt look ${d ? "" : "on"}" id="lt"><i></i>Light</div><div class="opt look n ${d ? "on" : ""}" id="dk"><i></i>Dark</div></div><div class="rowz"><div><span>Accent color</span><span class="dots">${["#2f7df6", "#8a5be0", "#e0559a", "#ef6a4b", "#f0b44c", "#47b36c"].map((c) => `<u style="--c:${c}"></u>`).join("")}</span></div><div><span>Scroll bars</span><span>When scrolling</span></div></div>`
+            : `<div class="opts"><div class="opt look ${d ? "" : "on"}" id="lt"><i></i>Light</div><div class="opt look n ${d ? "on" : ""}" id="dk"><i></i>Dark</div></div><div class="rowz"><div><span>Accent color</span><span class="dots">${["#ef9936", "#8a5be0", "#e0559a", "#ef6a4b", "#f0b44c", "#47b36c"].map((c) => `<u style="--c:${c}"></u>`).join("")}</span></div><div><span>Scroll bars</span><span>When scrolling</span></div></div>`
         }</div></div>`;
       };
       const budget = () => {
@@ -4665,7 +4490,7 @@
         $("#kb").innerHTML =
           v.startsWith("sk-") && v.length > 8
             ? `<div class="from">A few services use keys like this. Which one is yours from?<div class="chips">${["OpenAI", "DeepSeek"].map((n) => `<button data-from="${n}">${n}</button>`).join("")}</div></div>`
-            : `<div class="from">${v.length > 8 ? "Opensky doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
+            : `<div class="from">${v.length > 8 ? "Saydesk doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
       }
       function addr() {
         const u = $("#u").value.trim(),
@@ -4693,40 +4518,40 @@
         [
           "“Turn on dark mode”",
           "Changes a setting without the hunt.",
-          BG("#8cc8fa") +
-            '<path d="M59 0h59v72H59z" fill="#0b1c44"/>' +
+          BG("#f6c690") +
+            '<path d="M59 0h59v72H59z" fill="#44290b"/>' +
             W(22, 16, 37, 40) +
-            '<path d="M59 16h33a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H59z" fill="#25304a"/>' +
-            W(30, 25, 22, 4, "#b9c9de") +
-            W(30, 34, 16, 4, "#d5dfec") +
-            W(66, 25, 22, 4, "#5d6d8e") +
-            W(66, 34, 16, 4, "#46546f"),
+            '<path d="M59 16h33a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H59z" fill="#4a3925"/>' +
+            W(30, 25, 22, 4, "#decdb9") +
+            W(30, 34, 16, 4, "#ece1d5") +
+            W(66, 25, 22, 4, "#8e775d") +
+            W(66, 34, 16, 4, "#6f5c46"),
         ],
         [
           "“Where do I turn on captions?”",
           "Points to it on your screen.",
-          BG("#dcebfb") +
+          BG("#fbeddc") +
             W(14, 12, 90, 48) +
-            W(22, 22, 40, 4, "#b9c9de") +
-            W(22, 33, 52, 4, "#d5dfec") +
-            W(22, 44, 34, 4, "#d5dfec") +
-            '<rect x="80" y="28" width="16" height="10" rx="5" fill="#9fb2cd"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#268bff" stroke-width="3"/>',
+            W(22, 22, 40, 4, "#decdb9") +
+            W(22, 33, 52, 4, "#ece1d5") +
+            W(22, 44, 34, 4, "#ece1d5") +
+            '<rect x="80" y="28" width="16" height="10" rx="5" fill="#cdb89f"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#ef9936" stroke-width="3"/>',
         ],
         [
           "“Where did I go over budget?”",
           "Reads the sheet in front of you and explains it.",
-          BG("#e8f1fb") +
+          BG("#fbf2e8") +
             [18, 20, 17, 22, 24, 46]
               .map(
                 (h, i) =>
-                  `<rect x="${17 + i * 15}" y="${60 - h}" width="10" height="${h}" rx="3" fill="${i > 4 ? "#1f6fe5" : "#a9c9ee"}"/>`,
+                  `<rect x="${17 + i * 15}" y="${60 - h}" width="10" height="${h}" rx="3" fill="${i > 4 ? "#e5891f" : "#eecea9"}"/>`,
               )
               .join(""),
         ],
         [
           "“Put my screenshots in a folder”",
           "Tidies up, and checks before it moves anything.",
-          BG("#2f7bd8") +
+          BG("#d8892f") +
             [
               [16, 10],
               [24, 17],
@@ -4734,36 +4559,36 @@
             ]
               .map(
                 ([x, y]) =>
-                  `<rect x="${x}" y="${y}" width="36" height="26" rx="3" fill="#9fd2fb" stroke="#fff" stroke-width="2"/>`,
+                  `<rect x="${x}" y="${y}" width="36" height="26" rx="3" fill="#f7d0a3" stroke="#fff" stroke-width="2"/>`,
               )
               .join("") +
-            '<path d="M72 26a4 4 0 0 1 4-4h9l4 5h13a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H76a4 4 0 0 1-4-4z" fill="#bfe4ff"/>',
+            '<path d="M72 26a4 4 0 0 1 4-4h9l4 5h13a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H76a4 4 0 0 1-4-4z" fill="#fae1c4"/>',
         ],
         [
           "“Fill in this form from the PDF”",
           "Copies details from one window to another.",
-          BG("#dcebfb") +
+          BG("#fbeddc") +
             W(12, 12, 38, 48) +
-            W(18, 20, 20, 4, "#1f6fe5") +
-            W(18, 30, 26, 4, "#c4d2e4") +
-            W(18, 40, 18, 4, "#c4d2e4") +
+            W(18, 20, 20, 4, "#e5891f") +
+            W(18, 30, 26, 4, "#e4d5c4") +
+            W(18, 40, 18, 4, "#e4d5c4") +
             W(62, 12, 44, 48) +
             [20, 33, 46]
               .map(
                 (y, i) =>
-                  `<rect x="68" y="${y}" width="32" height="8" rx="3" fill="${i < 2 ? "#cfe3fb" : "none"}" stroke="#7fb2ee" stroke-width="1.5"/>`,
+                  `<rect x="68" y="${y}" width="32" height="8" rx="3" fill="${i < 2 ? "#fbe6cf" : "none"}" stroke="#eeba7f" stroke-width="1.5"/>`,
               )
               .join(""),
         ],
         [
           "“What does this error mean?”",
           "Tells you in plain words, and what to do next.",
-          BG("#c9d8ea") +
+          BG("#eadbc9") +
             W(24, 14, 70, 44) +
             '<circle cx="38" cy="29" r="6" fill="#f0564f"/>' +
-            W(50, 25, 34, 4, "#8fa3bf") +
-            W(50, 34, 24, 4, "#c4d2e4") +
-            W(64, 44, 22, 8, "#1f6fe5"),
+            W(50, 25, 34, 4, "#bfa98f") +
+            W(50, 34, 24, 4, "#e4d5c4") +
+            W(64, 44, 22, 8, "#e5891f"),
         ],
       ];
 
@@ -4795,9 +4620,9 @@
           $("#win").classList.add("back");
         }
         $("#over").innerHTML =
-          `<div id="sys"><div class="sysw"><div class="side"><div style="--c:#3f9bff">Wi-Fi</div><div style="--c:#3f9bff">Bluetooth</div><div style="--c:#8a94a6">${mac() ? "General" : "System"}</div><div style="--c:#3f9bff">Accessibility</div><div style="--c:#5b6ee0">${mac() ? "Appearance" : "Personalization"}</div><div style="--c:#49b0ff">Displays</div><div class="on" style="--c:#ffffff55">Privacy</div></div><div class="main"><h3>${T[0]}</h3><p>${T[1]}</p><div class="list" id="ls">${[
+          `<div id="sys"><div class="sysw"><div class="side"><div style="--c:#f1a44d">Wi-Fi</div><div style="--c:#f1a44d">Bluetooth</div><div style="--c:#a6998a">${mac() ? "General" : "System"}</div><div style="--c:#f1a44d">Accessibility</div><div style="--c:#e0a25b">${mac() ? "Appearance" : "Personalization"}</div><div style="--c:#f1a957">Displays</div><div class="on" style="--c:#ffffff55">Privacy</div></div><div class="main"><h3>${T[0]}</h3><p>${T[1]}</p><div class="list" id="ls">${[
             ["Lantern", "#e2a23b"],
-            ["Margin Notes", "#6a7fe8"],
+            ["Margin Notes", "#e8ad6a"],
             ["Shotbox", "#38a88c"],
           ]
             .map(
@@ -4806,7 +4631,7 @@
             )
             .join(
               "",
-            )}${mic ? `<button class="app ask2" data-a="micon">${img}Opensky<span class="sw" id="nsw"></span></button>` : ""}</div></div></div><div class="helper glass">${mic ? `<div class="tile" style="cursor:default">${img}</div>` : `<button class="tile" id="tile" aria-label="Add Opensky to the list">${img}<span class="gh">${img}</span></button>`}<div><b id="ht">${mic ? "Turn on Opensky in the list" : "Drag Opensky into the list"}</b><p id="hp">${mic ? "Opensky will notice and carry on." : `This turns on “${T[2]}”. Your Mac may ask for Touch ID.`}</p></div><button class="link" data-a="nosys">Not now</button>${mic ? "" : `<span class="pips"><i class="${S.perm.ctl ? "on" : ""}"></i><i class="${S.perm.scr ? "on" : ""}"></i></span>`}</div></div>`;
+            )}${mic ? `<button class="app ask2" data-a="micon">${img}Saydesk<span class="sw" id="nsw"></span></button>` : ""}</div></div></div><div class="helper glass">${mic ? `<div class="tile" style="cursor:default">${img}</div>` : `<button class="tile" id="tile" aria-label="Add Saydesk to the list">${img}<span class="gh">${img}</span></button>`}<div><b id="ht">${mic ? "Turn on Saydesk in the list" : "Drag Saydesk into the list"}</b><p id="hp">${mic ? "Saydesk will notice and carry on." : `This turns on “${T[2]}”. Your Mac may ask for Touch ID.`}</p></div><button class="link" data-a="nosys">Not now</button>${mic ? "" : `<span class="pips"><i class="${S.perm.ctl ? "on" : ""}"></i><i class="${S.perm.scr ? "on" : ""}"></i></span>`}</div></div>`;
         if (mic) return;
         const t = $("#tile");
         let s = null;
@@ -4866,7 +4691,7 @@
         $(".helper .link").style.visibility = "hidden";
         $("#ls").insertAdjacentHTML(
           "beforeend",
-          `<div class="app new">${img}Opensky<span class="sw" id="nsw"></span></div>`,
+          `<div class="app new">${img}Saydesk<span class="sw" id="nsw"></span></div>`,
         );
         await sleep(420);
         $("#nsw").classList.add("on");
@@ -4876,7 +4701,7 @@
         $("#ht").textContent = all ? "All set" : "That’s on";
         $("#hp").textContent =
           k === "scr"
-            ? "Opensky reopens itself and picks up where you were."
+            ? "Saydesk reopens itself and picks up where you were."
             : S.step === "access" && !all
               ? "Opening the second list."
               : "Taking you back.";
@@ -4945,18 +4770,10 @@
           i = Math.max(
             0,
             l.findIndex((x) => x[0] === S.step),
-          ),
-          n = l.length - 1;
-        let h = "";
-        for (let k = 0; k <= n * 4; k++) {
-          const p = k / (n * 4);
-          h += `<i class="tick ${k % 4 ? "" : "maj"} ${p <= i / n ? "done" : ""}" style="top:${(1 - p) * 368}px"></i>`;
-        }
-        const old = $("#needle")?.style.top;
-        $("#rail").innerHTML =
-          h + `<i id="needle" style="top:${old || 368}px"></i>`;
-        void $("#needle").offsetWidth;
-        $("#needle").style.top = (1 - i / n) * 368 - 0.7 + "px";
+          );
+        $("#rail").innerHTML = l
+          .map((_, k) => `<i class="${k <= i ? "done" : ""}"></i>`)
+          .join("");
       }
       const A = {
         gyes() {
@@ -5006,7 +4823,7 @@
             return V.listen();
           }
           $("#over").innerHTML =
-            `<div class="sheetbg"><div class="alert" role="dialog">${img}<b>“Opensky” would like to access the microphone.</b><p>Opensky listens while voice control is active.</p><div><button data-a="nomic">Don’t Allow</button><button class="y" data-a="mic1">Allow</button></div></div></div>`;
+            `<div class="sheetbg"><div class="alert" role="dialog">${img}<b>“Saydesk” would like to access the microphone.</b><p>Saydesk listens while voice control is active.</p><div><button data-a="nomic">Don’t Allow</button><button class="y" data-a="mic1">Allow</button></div></div></div>`;
         },
         nomic() {
           S.perm.mic = false;
@@ -5102,7 +4919,7 @@
             $("#nsw").classList.add("on");
             S.perm.mic = true;
             S.voice = true;
-            $("#ht").textContent = "Opensky can hear you";
+            $("#ht").textContent = "Saydesk can hear you";
             $("#hp").textContent = "Taking you back.";
             await sleep(1200);
             closeSys();
@@ -5346,7 +5163,7 @@
       $("#jump").innerHTML = STEPS.map(
         (s) => `<button data-s="${s[0]}">${s[1]}</button>`,
       ).join("");
-      /* Every screen in Opensky. DESIGN.md, the pictures and the tests are built from this list. */
+      /* Every screen in Saydesk. DESIGN.md, the pictures and the tests are built from this list. */
       const press = (q) => {
         const e = $(q);
         if (!e) throw Error("No " + q);
@@ -5385,7 +5202,7 @@
             [
               "welcome",
               "Welcome",
-              "Shows what Opensky does before asking for anything.",
+              "Shows what Saydesk does before asking for anything.",
               () => at("welcome"),
             ],
             [
@@ -5443,7 +5260,7 @@
             [
               "ready",
               "Ready",
-              "Above the clouds. Lists what is on.",
+              "Warm daylight. Lists what is on.",
               () => at("ready"),
             ],
           ],
@@ -5460,7 +5277,7 @@
             [
               "chatgpt",
               "ChatGPT: sign in",
-              "Opensky installs the connector, then opens the browser.",
+              "Saydesk installs the connector, then opens the browser.",
               async () => {
                 at("ai");
                 A.chatgpt();
@@ -5509,7 +5326,7 @@
                 A.local();
                 $("#view h1").textContent = "The download stopped";
                 $("#view .sub").textContent =
-                  "The connection dropped. Opensky kept the first 1.1 GB and can carry on from there.";
+                  "The connection dropped. Saydesk kept the first 1.1 GB and can carry on from there.";
                 $("#d").className = "st no";
                 $("#p").style.width = "58%";
                 $("#dr").textContent = "1.1 of 1.9 GB";
@@ -5644,7 +5461,7 @@
             ],
             [
               "access-drag",
-              "Drag Opensky into the list",
+              "Drag Saydesk into the list",
               "A helper floats under System Settings.",
               () => {
                 at("access");
@@ -5762,7 +5579,7 @@
             [
               "bar-listening",
               "Listening",
-              "The ridge follows the voice.",
+              "The bars follow the voice.",
               () => mode("listen"),
             ],
             [
@@ -5774,7 +5591,7 @@
             [
               "bar-pointer",
               "Its own pointer",
-              "Opensky shows where it acts. Your mouse stays yours.",
+              "Saydesk shows where it acts. Your mouse stays yours.",
               async () => {
                 mode("work");
                 await cur($("#over1"), 0.5, 0.5);
@@ -5801,7 +5618,7 @@
             [
               "bar-recording",
               "Recording",
-              "The only red in Opensky.",
+              "The only red in Saydesk.",
               () => mode("rec"),
             ],
             [
@@ -5877,7 +5694,7 @@
             [
               "mark-label",
               "Pointer",
-              "Opensky’s own arrow. Never covers the target.",
+              "Saydesk’s own arrow. Never covers the target.",
               () => mode("label"),
             ],
             ["mark-box", "Box", "For an area.", () => mode("box")],
@@ -5933,7 +5750,7 @@
             ],
             [
               "settings-wake",
-              "Start with “Hey Opensky”",
+              "Start with “Hey Saydesk”",
               "Off until somebody turns it on. Says that the microphone stays on.",
               () => {
                 S.set.wake = 1;
@@ -6123,7 +5940,7 @@
             [
               "menu-taskbar",
               "Windows taskbar menu",
-              "For people who keep Opensky on the taskbar.",
+              "For people who keep Saydesk on the taskbar.",
               () => mode("dockmenu"),
               "win",
             ],
@@ -6135,7 +5952,7 @@
             [
               "off-mic",
               "Pressed Don’t Allow",
-              "The Mac won’t ask again, so Opensky opens the switch.",
+              "The Mac won’t ask again, so Saydesk opens the switch.",
               () => {
                 at("voice");
                 press("[data-a=askmic]");
@@ -6146,7 +5963,7 @@
             [
               "off-mic-settings",
               "Microphone switch",
-              "Opensky notices and carries on.",
+              "Saydesk notices and carries on.",
               () => {
                 at("voice");
                 S.perm.mic = false;
@@ -6286,7 +6103,7 @@
             [
               "update-daily",
               "Automatic updates",
-              "Names GitHub before Opensky contacts it for the first time.",
+              "Names GitHub before Saydesk contacts it for the first time.",
               () => mode("checks"),
             ],
             [

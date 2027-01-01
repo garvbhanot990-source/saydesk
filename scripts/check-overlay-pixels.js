@@ -47,7 +47,7 @@ async function checkOverlayPixels(page) {
         });
         const arrow = document.querySelector(".pointer path");
         const label = document.querySelector(".label path");
-        // The curved peak of M18 87 65 29q4-5 7 1 is at t = 5/11.
+        // The curved peak of M35 95 65 29q4-5 7 1 is at t = 5/11.
         const t = 5 / 11;
         function tip(path) {
           const radius = parseFloat(getComputedStyle(path).strokeWidth) / 2;

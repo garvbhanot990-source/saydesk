@@ -10,7 +10,7 @@ test("screen sample refuses a regular X11 display or an unrelated X server", () 
     GITHUB_ACTIONS: "true",
     GITHUB_REPOSITORY: "saadkamal/opensky",
     RUNNER_ENVIRONMENT: "github-hosted",
-    OPENSKY_LINUX_SOURCE: "saadkamal/opensky",
+    SAYDESK_LINUX_SOURCE: "saadkamal/opensky",
   };
   const fs = {
     readlinkSync: () => "/usr/bin/Xvfb",
@@ -23,7 +23,7 @@ test("screen sample refuses a regular X11 display or an unrelated X server", () 
   for (const change of [
     { DISPLAY: ":0" },
     { XAUTHORITY: "/home/me/.Xauthority" },
-    { OPENSKY_LINUX_SOURCE: "fork" },
+    { SAYDESK_LINUX_SOURCE: "fork" },
     { RUNNER_ENVIRONMENT: "self-hosted" },
     { GITHUB_ACTIONS: "false" },
     { XAUTHORITY: "/tmp/xvfb-run.other/Xauthority" },

@@ -1,3 +1,5 @@
+> **Written for Opensky.** Saydesk is based on [Opensky](https://github.com/saadkamal/opensky), and this document comes from there. Names, links, results and plans in it are Opensky’s.
+
 # Linux desktop timing test
 
 I wanted to see if I could change my wallpaper without saying a filename. The page shows three planets. I asked for “the one with the rings.” By the time I asked Opensky to copy it, there were three images in Downloads too.

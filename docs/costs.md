@@ -1,3 +1,5 @@
+> **Written for Opensky.** Saydesk is based on [Opensky](https://github.com/saadkamal/opensky), and this document comes from there. Names, links, results and plans in it are Opensky’s.
+
 # What does an hour of Opensky cost?
 
 **Opensky is free.** If you use an API key, your provider charges for usage. I priced out an hour with 30 short voice commands.

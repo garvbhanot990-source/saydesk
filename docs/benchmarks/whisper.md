@@ -1,3 +1,5 @@
+> **Written for Opensky.** Saydesk is based on [Opensky](https://github.com/saadkamal/opensky), and this document comes from there. Names, links, results and plans in it are Opensky’s.
+
 # How fast can Opensky recognize a short command?
 
 I tried 12 commands in 12 languages on an Apple M3 Max. The awkward part was getting a useful transcript from just a few words. In Japanese, for example, Whisper sometimes heard a different word that sounded like “calculator.”

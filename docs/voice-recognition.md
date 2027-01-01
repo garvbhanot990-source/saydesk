@@ -1,3 +1,5 @@
+> **Written for Opensky.** Saydesk is based on [Opensky](https://github.com/saadkamal/opensky), and this document comes from there. Names, links, results and plans in it are Opensky’s.
+
 # How to tell if Opensky heard you
 
 “Stop” ends a session. “Type stop” puts four letters in a text field. “Stop the video” asks for something else again. A single missing word can turn one request into another.

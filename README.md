@@ -8,10 +8,10 @@
 
 ## Install
 
-There are no ready-made downloads yet. You need [Node.js 24](https://nodejs.org) and [Git](https://git-scm.com/downloads). Copy this project’s address from the **Code** button on GitHub, then run:
+There are no ready-made downloads yet. You need [Node.js 24](https://nodejs.org) and [Git](https://git-scm.com/downloads). Then run:
 
 ```sh
-git clone <the address you copied> saydesk
+git clone https://github.com/garvbhanot990-source/saydesk.git
 cd saydesk
 npm ci --ignore-scripts
 npm start

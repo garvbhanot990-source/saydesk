@@ -4,6 +4,12 @@
   "version": "0.9.22",
   "private": true,
   "description": "Control your desktop by voice or text",
+  "homepage": "https://github.com/garvbhanot990-source/saydesk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/garvbhanot990-source/saydesk.git"
+  },
+  "bugs": "https://github.com/garvbhanot990-source/saydesk/issues",
   "author": "garv bhanot, based on Opensky by Saad Kamal and contributors",
   "main": "app/main.js",
   "scripts": {

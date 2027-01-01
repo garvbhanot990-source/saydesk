@@ -6,14 +6,14 @@ There are no ready-made downloads yet. You get the source code, start the app fr
 
 ## Get the code
 
-Install [Node.js 24](https://nodejs.org) and [Git](https://git-scm.com/downloads). On the project’s GitHub page, press **Code** and copy the address. Then open a terminal:
+Install [Node.js 24](https://nodejs.org) and [Git](https://git-scm.com/downloads). Then open a terminal:
 
 ```sh
-git clone <the address you copied> saydesk
+git clone https://github.com/garvbhanot990-source/saydesk.git
 cd saydesk
 ```
 
-You can also press **Code → Download ZIP**, unpack it and open a terminal in that folder.
+You can also open [the project on GitHub](https://github.com/garvbhanot990-source/saydesk), press **Code → Download ZIP**, unpack it and open a terminal in that folder.
 
 ## Windows
 

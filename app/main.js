@@ -1503,7 +1503,7 @@ handle("permissions", async (action) => {
   if (action === "mic" && windows) openMicrophone();
   if (action === "help" && linux)
     shell.openExternal(
-      "https://github.com/saadkamal/opensky/blob/main/docs/linux.md",
+      "https://github.com/garvbhanot990-source/saydesk/blob/main/docs/linux.md",
     );
   return permissionState();
 });
@@ -3885,7 +3885,7 @@ const links = {
   deepseek: "https://platform.deepseek.com/api_keys",
   trustedrouter: "https://trustedrouter.com/console/api-keys",
   voiceGuide:
-    "https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/garvbhanot990-source/saydesk/blob/main/docs/local.md#add-voice-with-whisper",
 };
 handle("getKey", (id) => {
   if (Object.hasOwn(links, id)) return shell.openExternal(links[id]);
